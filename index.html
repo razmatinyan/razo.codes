@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Razmik Matinyan — Full-stack developer</title>
+<meta name="description" content="Full-stack developer in Yerevan. Nuxt, Vue, and production AI platforms built with Claude Code agents.">
+<meta property="og:title" content="Razmik Matinyan — Full-stack developer">
+<meta property="og:description" content="Nuxt, Vue, and production AI platforms. Solo.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#0A0A0B;
+  --void:#000;
+  --line:#1C1F22;
+  --line-soft:#131618;
+  --text:#FFFFFF;
+  --muted:#8B9199;
+  --faint:#5A6169;
+  --signal:#00DC82;
+  --sans:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'Geist Mono',ui-monospace,'SF Mono',Menlo,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--ground);
+  color:var(--text);
+  font-family:var(--sans);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:48px 24px 64px;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:radial-gradient(ellipse 90% 60% at 50% 0%,rgba(255,255,255,.035),transparent 70%);
+  pointer-events:none;
+}
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:radial-gradient(ellipse 120% 90% at 50% 50%,transparent 40%,var(--void) 100%);
+  pointer-events:none;
+}
+main{width:100%;max-width:520px;position:relative;z-index:1}
+
+.plate{
+  position:relative;
+  border:1px dashed var(--line);
+  padding:34px 30px 30px;
+  margin-bottom:52px;
+}
+.tick{position:absolute;width:9px;height:9px;border:0 solid var(--signal)}
+.tick.tl{top:-1px;left:-1px;border-top-width:1.5px;border-left-width:1.5px}
+.tick.tr{top:-1px;right:-1px;border-top-width:1.5px;border-right-width:1.5px}
+.tick.bl{bottom:-1px;left:-1px;border-bottom-width:1.5px;border-left-width:1.5px}
+.tick.br{bottom:-1px;right:-1px;border-bottom-width:1.5px;border-right-width:1.5px}
+
+h1{
+  font-size:clamp(28px,7vw,38px);
+  font-weight:700;
+  letter-spacing:-.03em;
+  line-height:1.05;
+}
+.role{
+  margin-top:14px;
+  font-size:16px;
+  line-height:1.55;
+  color:var(--muted);
+  max-width:40ch;
+}
+.role em{font-style:normal;color:var(--text)}
+.meta{
+  margin-top:24px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--faint);
+  line-height:1.9;
+}
+.meta .sig{color:var(--signal)}
+
+.avail{
+  margin-top:22px;
+  padding-top:20px;
+  border-top:1px solid var(--line-soft);
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:13.5px;
+  color:var(--muted);
+}
+.dot{
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--signal);
+  box-shadow:0 0 8px rgba(0,220,130,.55);
+  flex-shrink:0;
+}
+
+section{margin-bottom:44px}
+h2{
+  font-family:var(--mono);
+  font-size:10.5px;
+  font-weight:400;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--faint);
+  margin-bottom:6px;
+}
+
+a.row{
+  position:relative;
+  display:flex;
+  align-items:baseline;
+  gap:16px;
+  padding:17px 10px 17px 0;
+  border-bottom:1px solid var(--line-soft);
+  text-decoration:none;
+  color:inherit;
+  transition:padding-left .22s cubic-bezier(.4,0,.2,1);
+}
+a.row::before,a.row::after{
+  content:'';
+  position:absolute;
+  width:7px;height:7px;
+  border:0 solid var(--signal);
+  opacity:0;
+  transition:opacity .22s;
+}
+a.row::before{top:6px;left:-8px;border-top-width:1.5px;border-left-width:1.5px}
+a.row::after{bottom:6px;right:-8px;border-bottom-width:1.5px;border-right-width:1.5px}
+a.row:hover,a.row:focus-visible{padding-left:10px;outline:none}
+a.row:hover::before,a.row:hover::after,
+a.row:focus-visible::before,a.row:focus-visible::after{opacity:1}
+
+.name{font-size:16px;font-weight:500;letter-spacing:-.01em;flex-shrink:0}
+.desc{
+  font-size:13.5px;
+  color:var(--faint);
+  margin-left:auto;
+  text-align:right;
+  transition:color .22s;
+}
+a.row:hover .desc,a.row:focus-visible .desc{color:var(--muted)}
+.wip{
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.1em;
+  color:var(--faint);
+  border:1px solid var(--line);
+  padding:2px 5px;
+  margin-left:8px;
+  vertical-align:1px;
+}
+
+footer{
+  margin-top:60px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:var(--faint);
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+footer a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(--line);transition:color .2s,border-color .2s}
+footer a:hover{color:var(--signal);border-color:var(--signal)}
+
+@media (max-width:460px){
+  a.row{flex-direction:column;align-items:flex-start;gap:5px}
+  .desc{margin-left:0;text-align:left}
+  .plate{padding:28px 22px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+
+  <div class="plate">
+    <span class="tick tl"></span><span class="tick tr"></span>
+    <span class="tick bl"></span><span class="tick br"></span>
+    <h1>Razmik Matinyan</h1>
+    <p class="role">Full-stack developer in Yerevan. I build production apps in <em>Nuxt</em> and <em>Vue</em>, and I use <em>Claude Code</em> agents to ship them alone.</p>
+    <p class="meta">
+      Yerevan, AM · 5 yrs · Solo<br>
+      3 platforms · <span class="sig">3,000+ users</span> · 8,000+ generations
+    </p>
+    <p class="avail"><span class="dot"></span>Taking freelance work · Nuxt, Vue, AI integrations</p>
+  </div>
+
+  <section>
+    <h2>Work</h2>
+    <a class="row" href="https://ai.zeelproject.com">
+      <span class="name">Zeel AI Studio</span>
+      <span class="desc">AI interior design · 3,000 users in 2 months</span>
+    </a>
+    <a class="row" href="https://publish.zeelproject.com">
+      <span class="name">Zeel Publish</span>
+      <span class="desc">1,300+ 3D scenes from independent designers</span>
+    </a>
+    <a class="row" href="https://zeelproject.com/works">
+      <span class="name">Zeel Portfolio</span>
+      <span class="desc">1,200+ published works</span>
+    </a>
+  </section>
+
+  <section>
+    <h2>Open source</h2>
+    <a class="row" href="https://github.com/razmatinyan/nuxt-email">
+      <span class="name">nuxt-email</span>
+      <span class="desc">Transactional email for Nuxt 4 · MIT</span>
+    </a>
+    <a class="row" href="https://github.com/razmatinyan/lucent">
+      <span class="name">Lucent<span class="wip">WIP</span></span>
+      <span class="desc">3D asset pipeline · Go + Cloudflare R2</span>
+    </a>
+  </section>
+
+  <section>
+    <h2>Elsewhere</h2>
+    <a class="row" href="https://github.com/razmatinyan">
+      <span class="name">GitHub</span>
+      <span class="desc">razmatinyan</span>
+    </a>
+    <a class="row" href="https://www.linkedin.com/in/razmatinyan/">
+      <span class="name">LinkedIn</span>
+      <span class="desc">razmatinyan</span>
+    </a>
+    <a class="row" href="https://x.com/razmatinyan">
+      <span class="name">X</span>
+      <span class="desc">razmatinyan</span>
+    </a>
+    <a class="row" href="https://www.instagram.com/razo.codes/">
+      <span class="name">Instagram</span>
+      <span class="desc">razo.codes</span>
+    </a>
+    <a class="row" href="https://www.threads.com/@razo.codes">
+      <span class="name">Threads</span>
+      <span class="desc">razo.codes</span>
+    </a>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <a class="row" href="mailto:razmatinyan28@gmail.com">
+      <span class="name">Email</span>
+      <span class="desc">razmatinyan28@gmail.com</span>
+    </a>
+  </section>
+
+  <footer>
+    <span>Armenian · Russian · English</span>
+    <span>One static file. <a href="https://github.com/razmatinyan">No framework.</a></span>
+  </footer>
+
+</main>
+</body>
+</html>
