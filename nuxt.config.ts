@@ -1,0 +1,78 @@
+export default defineNuxtConfig({
+	modules: [
+		'@nuxt/eslint',
+		'@nuxt/ui',
+		'@nuxt/image',
+		'@nuxt/content',
+		'lenis/nuxt',
+	],
+
+	devtools: { enabled: true },
+
+	app: {
+		head: {
+			htmlAttrs: {
+				lang: 'en',
+				class: 'dark',
+			},
+			meta: [
+				{ name: 'theme-color', content: '#09090b' },
+				{ name: 'color-scheme', content: 'dark' },
+			],
+			link: [
+				{ rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+				{ rel: 'icon', href: '/icon.svg', type: 'image/svg+xml' },
+				{ rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+			],
+		},
+	},
+
+	css: ['~/assets/css/main.css'],
+
+	content: {
+		experimental: {
+			sqliteConnector: 'native',
+		},
+	},
+
+	ui: {
+		colorMode: false,
+	},
+
+	compatibilityDate: '2026-12-18',
+
+	nitro: {
+		prerender: {
+			crawlLinks: true,
+			routes: ['/'],
+		},
+	},
+
+	eslint: {
+		config: {
+			stylistic: {
+				indent: 'tab',
+				quotes: 'single',
+				semi: false,
+				arrowParens: false,
+			},
+			formatters: {
+				css: true,
+			},
+		},
+	},
+
+	fonts: {
+		defaults: {
+			weights: [400, 500, 600, 700],
+			styles: ['normal'],
+			subsets: ['latin'],
+		},
+	},
+
+	icon: {
+		serverBundle: {
+			collections: ['ph'],
+		},
+	},
+})
