@@ -1,0 +1,62 @@
+{
+	"format_on_save": "on",
+	"hard_tabs": true,
+	"tab_size": 4,
+	"ensure_final_newline_on_save": true,
+	"remove_trailing_whitespace_on_save": true,
+	"languages": {
+		"JavaScript": {
+			"language_servers": ["eslint", "..."],
+			"formatter": [{ "code_action": "source.fixAll.eslint" }],
+			"prettier": { "allowed": false }
+		},
+		"TypeScript": {
+			"language_servers": ["eslint", "..."],
+			"formatter": [{ "code_action": "source.fixAll.eslint" }],
+			"prettier": { "allowed": false }
+		},
+		"TSX": {
+			"language_servers": ["eslint", "..."],
+			"formatter": [{ "code_action": "source.fixAll.eslint" }],
+			"prettier": { "allowed": false }
+		},
+		"Vue.js": {
+			"language_servers": ["eslint", "..."],
+			"formatter": [{ "code_action": "source.fixAll.eslint" }],
+			"prettier": { "allowed": false }
+		},
+		"CSS": {
+			"language_servers": ["tailwindcss-language-server", "eslint", "..."],
+			"formatter": [{ "code_action": "source.fixAll.eslint" }],
+			"prettier": { "allowed": false }
+		},
+		"JSON": {
+			"format_on_save": "off",
+			"prettier": { "allowed": false }
+		},
+		"JSONC": {
+			"format_on_save": "off",
+			"prettier": { "allowed": false }
+		},
+		"YAML": {
+			"format_on_save": "off",
+			"hard_tabs": false,
+			"tab_size": 2,
+			"prettier": { "allowed": false }
+		},
+		"Markdown": {
+			"format_on_save": "off",
+			"hard_tabs": false,
+			"tab_size": 2,
+			"remove_trailing_whitespace_on_save": false,
+			"prettier": { "allowed": false }
+		}
+	},
+	"lsp": {
+		"eslint": {
+			"settings": {
+				"workingDirectory": { "mode": "auto" }
+			}
+		}
+	}
+}

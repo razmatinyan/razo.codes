@@ -22,3 +22,4 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-18 | `--font-mono` is also inter (affects prose code, pre, field, editor) | strict inter-only |
 | 2026-12-18 | code style: tabs (width 4), single quotes, no semicolons, arrow parens as needed | matches owner's personal style |
 | 2026-12-18 | eslint formats css too via `eslint-plugin-format`; workspace disables the prettier extension | ctrl+s must format consistently with `lint:fix` |
+| 2026-12-18 | editor config targets zed (`.zed/settings.json`); vs code settings removed | owner uses zed only |

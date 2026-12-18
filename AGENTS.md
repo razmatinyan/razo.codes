@@ -93,4 +93,6 @@ These files are large. Search them with grep for the topic you need instead of r
 
 ## formatting
 
-ESLint is the only formatter, using `@nuxt/eslint` stylistic rules plus `eslint-plugin-format` for css. The style is tabs (width 4), single quotes, no semicolons and arrow parens only when needed. In vs code or cursor with the eslint extension, ctrl+s runs `eslint --fix` (`.vscode/settings.json`), and the prettier extension is disabled for this workspace. The output is identical to `pnpm lint:fix`.
+ESLint is the only formatter, using `@nuxt/eslint` stylistic rules plus `eslint-plugin-format` for css. The style is tabs (width 4), single quotes, no semicolons and arrow parens only when needed.
+
+The owner's editor is zed. `.zed/settings.json` makes ctrl+s run `source.fixAll.eslint` for javascript, typescript, vue and css, disables zed's built-in prettier, and turns off format-on-save for json, yaml and markdown. The output is identical to `pnpm lint:fix`. `.editorconfig` holds the same indentation rules for any other editor.
