@@ -3,11 +3,11 @@ items:
   - title: Web platforms and SaaS
   - title: Landing pages
   - title: CRMs and admin dashboards
-  - title: AI integrations (OpenAI, Claude, Google AI Studio)
+  - title: AI integrations
   - title: AI agents and automation
   - title: Telegram bots
-  - title: Payments and subscriptions (Stripe, YooKassa)
-  - title: AI-assisted development (Claude Code workflows, custom skills, AI code review)
-  - title: Legacy PHP maintenance and modernization
-  - title: CI/CD and DevOps (GitHub Actions, Docker)
+  - title: Payments and subscriptions
+  - title: AI-assisted development
+  - title: Legacy PHP modernization
+  - title: CI/CD and DevOps
   - title: Nuxt modules and open source

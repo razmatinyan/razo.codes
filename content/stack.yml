@@ -5,6 +5,8 @@ groups:
         icon: i-simple-icons-typescript
       - name: JavaScript
         icon: i-simple-icons-javascript
+      - name: PHP
+        icon: i-simple-icons-php
       - name: Go
         icon: i-simple-icons-go
   - label: Frontend

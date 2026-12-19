@@ -3,18 +3,37 @@ const { data: profile } = await useProfile()
 
 const placeholderPattern = /(\{\w+\})/
 
+const workTypes = computed(() => (profile.value?.availability.types ?? []).map((type, index, types) => ({
+	label: type.toLowerCase(),
+	separator: index === types.length - 1 ? '' : index === types.length - 2 ? ' and ' : ', ',
+})))
+
 const reachSegments = computed(() => {
 	if (!profile.value) return []
 
-	const contacts = new Map(profile.value.contacts.map(contact => [contact.key, contact]))
+	const links = new Map(profile.value.contacts.map(contact => [contact.key, {
+		label: contact.mention ?? contact.label,
+		to: contact.to,
+		icon: contact.icon,
+		external: false,
+		target: linkTarget(contact.to),
+	}]))
+
+	links.set('cv', {
+		label: 'CV',
+		to: profile.value.cv,
+		icon: 'i-ph-file-text',
+		external: true,
+		target: '_blank',
+	})
 
 	return profile.value.reach
 		.split(placeholderPattern)
 		.filter(Boolean)
 		.map((part) => {
 			const key = part.match(/^\{(\w+)\}$/)?.[1]
-			const contact = key ? contacts.get(key) : undefined
-			return contact ? { contact } : { text: part }
+			const link = key ? links.get(key) : undefined
+			return link ? { link } : { text: part }
 		})
 })
 </script>
@@ -49,22 +68,39 @@ const reachSegments = computed(() => {
 			>
 				{{ paragraph }}
 			</p>
+			<p
+				v-if="workTypes.length"
+				class="text-muted"
+			>
+				Currently open to
+				<template
+					v-for="type in workTypes"
+					:key="type.label"
+				>
+					<span
+						class="font-medium text-highlighted"
+						v-text="type.label"
+					/><span v-text="type.separator" />
+				</template>
+				work.
+			</p>
 			<p class="text-muted">
 				<template
 					v-for="(segment, index) in reachSegments"
 					:key="index"
 				>
 					<NuxtLink
-						v-if="segment.contact"
-						:to="segment.contact.to"
-						:target="linkTarget(segment.contact.to)"
-						class="font-medium whitespace-nowrap text-highlighted underline decoration-current/40 underline-offset-4 transition-colors hover:text-primary hover:decoration-current"
+						v-if="segment.link"
+						:to="segment.link.to"
+						:external="segment.link.external"
+						:target="segment.link.target"
+						class="group font-medium whitespace-nowrap text-highlighted transition-colors hover:text-primary"
 					>
 						<UIcon
-							:name="segment.contact.icon"
-							class="inline-block size-4 align-[-0.15em]"
+							:name="segment.link.icon"
+							class="mr-1 inline-block size-4 align-[-0.15em]"
 						/>
-						{{ segment.contact.mention ?? segment.contact.label }}
+						<span class="underline decoration-current/40 underline-offset-4 group-hover:decoration-current">{{ segment.link.label }}</span>
 					</NuxtLink>
 					<span
 						v-else
