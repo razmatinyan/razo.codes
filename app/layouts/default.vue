@@ -3,5 +3,6 @@
 		<AppHeader />
 		<slot />
 		<AppFooter />
+		<AppScrollbar />
 	</div>
 </template>

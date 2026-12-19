@@ -15,6 +15,16 @@
 	--radius-4xl: var(--ui-radius);
 }
 
+@media (pointer: fine) {
+	html {
+		scrollbar-width: none;
+	}
+
+	html::-webkit-scrollbar {
+		display: none;
+	}
+}
+
 :root {
 	color-scheme: dark;
 	--ui-radius: 0.25rem;
