@@ -75,5 +75,6 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-19 | logos in `public/logos/`; zeel logo white to fit the dark theme; nuxt email module uses the nuxt simple-icons logo in nuxt green | owner request |
 | 2026-12-19 | footer: grey line with bordered buttons in the middle: email (icon and address) then icon-only phone, linkedin, github, instagram, with tooltips; no copyright | owner-provided reference |
 | 2026-12-19 | footer buttons and logos are grey, white on hover (no brand colors) | owner request |
+| 2026-12-19 | footer has a "Resume / CV" button after email that opens the cv pdf in a new tab; all footer buttons share one height (36px), labels hide below `sm` | owner request |
 | 2026-12-19 | `pnpm dev` sends real contact emails through a dev-only nitro handler that reuses the worker code; turnstile is skipped in dev | owner request |
 | 2026-12-19 | contact sender and recipient are constants in `shared/utils/contact.ts` instead of wrangler vars | shared by the worker and the dev handler |
