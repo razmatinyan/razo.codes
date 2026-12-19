@@ -3,7 +3,7 @@ role: Senior software engineer
 location: Yerevan, Armenia
 photo: /images/razmik.jpg
 cv: /razmik-matinyan-cv.pdf
-booking: ''
+booking: 'https://cal.com/razmik-matinyan/book-a-free-call'
 bio:
   - I'm a senior software engineer with 6+ years of experience building and running production web platforms, from architecture to launch and beyond.
   - Most recently I built an AI image-generation platform that reached 4,000+ users and 10,000+ generated images in its first two months.
