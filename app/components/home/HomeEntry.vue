@@ -4,6 +4,7 @@ defineProps<{
 	subtitle?: string
 	meta?: string
 	logo?: string
+	logoColor?: string
 	to?: string
 	description?: string
 	links?: { label: string, to: string }[]
@@ -14,9 +15,16 @@ defineProps<{
 	<div>
 		<div class="flex items-center gap-4">
 			<div class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-default bg-elevated">
+				<UIcon
+					v-if="logo?.startsWith('i-')"
+					:name="logo"
+					class="size-7"
+					:style="{ color: logoColor }"
+				/>
 				<NuxtImg
-					v-if="logo"
+					v-else-if="logo"
 					:src="logo"
+					:provider="imageProvider(logo)"
 					:alt="`${title} logo`"
 					width="48"
 					height="48"

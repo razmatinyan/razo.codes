@@ -89,6 +89,7 @@ export default defineNuxtConfig({
 
 	image: {
 		format: ['webp'],
+		none: {},
 		ipx: {
 			modifiers: {
 				format: 'webp',

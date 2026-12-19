@@ -18,6 +18,7 @@ const { data: projects } = await useAsyncData('projects', () => queryCollection(
 					:subtitle="project.category"
 					:meta="project.status"
 					:logo="project.logo"
+					:logo-color="project.logoColor"
 					:description="project.description"
 					:links="project.links"
 				/>

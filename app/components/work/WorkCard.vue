@@ -17,6 +17,7 @@ defineProps<{
 			<NuxtImg
 				v-if="cover"
 				:src="cover"
+				:provider="imageProvider(cover)"
 				:alt="title"
 				width="960"
 				height="720"
