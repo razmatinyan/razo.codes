@@ -47,4 +47,4 @@ UApp
 - `shared/utils/`: code used by both the app and the worker (`github.ts`, `contact.ts`), auto-imported in the app.
 - `worker/`: the cloudflare worker, split into `index.ts` (routing), `github.ts`, `contact.ts` and `env.ts` (bindings).
 - `app/composables/useIdentitySchema.ts` and `useWorkSchema.ts`: schema.org json-ld for the site identity and work pages (see `seo.md`).
-- `public/`: static files served from the root (`/favicon.ico`, `/og.png`, `/razmik-matinyan-cv.pdf`). Images live in `public/images/`.
+- `public/`: static files served from the root (`/favicon.ico`, `/logo.svg`, `/apple-touch-icon.png`, `/site.webmanifest`, `/og.png`, `/razmik-matinyan-cv.pdf`). Images live in `public/images/`.

@@ -42,6 +42,20 @@ Indexing is on only for production builds (`site.indexable` follows `NUXT_SITE_E
 - A work can set `ogImage` in its frontmatter (a path in `public/`, also 1200x630). Without it, the work page uses the default image.
 - Relative image paths are made absolute by seo utils.
 
+## icons
+
+All icons come from `public/logo.svg` (the violet logo on a transparent background).
+
+| file | size | look |
+| --- | --- | --- |
+| `logo.svg` | vector | used as the svg favicon |
+| `favicon.ico` | 16, 32 and 48 px in one file | logo on transparent, full width |
+| `apple-touch-icon.png` | 180x180 | logo at 60% width, centered on `#09090b` |
+| `icon-192.png`, `icon-512.png` | 192 and 512 | same as the apple icon; 512 is also the maskable icon (the logo stays inside the safe zone) |
+| `site.webmanifest` | | name, `#09090b` theme and background, the two icons, `display: browser` |
+
+The head links live in `app.head.link` in `nuxt.config.ts`. When the logo changes, regenerate every raster icon from the new svg with sharp, using the same sizes and layout.
+
 ## structured data
 
 | node | where | source |
