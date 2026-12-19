@@ -1,6 +1,5 @@
 <script setup lang="ts">
 const startMonthIndex = 3
-const startMonthLabel = 'April'
 const tooltipGap = 6
 
 const { data: contributions } = await useGithubContributions()
@@ -27,11 +26,6 @@ const startDate = computed(() => {
 const weeks = computed(() => (contributions.value?.weeks ?? [])
 	.filter(week => week.some(day => day.date >= startDate.value))
 	.map(week => week.map(day => ({ ...day, visible: day.date >= startDate.value }))))
-
-const total = computed(() => weeks.value
-	.flat()
-	.filter(day => day.visible)
-	.reduce((sum, day) => sum + day.count, 0))
 
 const containerRef = useTemplateRef<HTMLElement>('container')
 const tooltipRef = useTemplateRef<HTMLElement>('tooltip')
@@ -125,8 +119,8 @@ function hideTooltip() {
 		</div>
 
 		<p class="mt-4 text-center text-muted">
-			<span class="font-medium text-highlighted">{{ total.toLocaleString('en-US') }}</span>
-			contributions since {{ startMonthLabel }}
+			<span class="font-medium text-highlighted">{{ contributions.total.toLocaleString('en-US') }}</span>
+			contributions in the last year
 		</p>
 	</PageSection>
 </template>
