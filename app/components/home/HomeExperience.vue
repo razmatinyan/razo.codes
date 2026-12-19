@@ -17,7 +17,7 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
 				<HomeEntry
 					:title="item.company"
 					:subtitle="`${item.role} · ${item.type}`"
-					:meta="`${item.start} – ${item.end ?? 'Present'}`"
+					:meta="`${item.start} – ${item.end ?? 'Now'}`"
 					:logo="item.logo"
 					:to="item.url"
 					:description="item.summary"
@@ -59,7 +59,7 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
 									v-else
 									class="font-medium text-highlighted"
 								>{{ platform.name }}</span>
-								<span class="shrink-0 text-sm text-muted">{{ platform.date }}</span>
+								<span class="hidden shrink-0 text-sm text-muted sm:inline">{{ platform.date }}</span>
 							</div>
 							<p class="mt-1 leading-relaxed text-muted">
 								{{ platform.description }}

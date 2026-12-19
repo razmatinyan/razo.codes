@@ -67,7 +67,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', snapIndicator))
 </script>
 
 <template>
-	<header class="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+	<header class="pointer-events-none fixed inset-x-0 top-4 z-50 hidden justify-center sm:flex px-4">
 		<nav
 			aria-label="Main"
 			class="pointer-events-auto flex items-center gap-1 rounded-lg border border-default bg-default/80 p-1 backdrop-blur-md"

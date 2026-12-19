@@ -13,7 +13,7 @@ defineProps<{
 
 <template>
 	<div>
-		<div class="flex items-center gap-4">
+		<div class="flex items-start gap-4 sm:items-center">
 			<div class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-default bg-elevated">
 				<UIcon
 					v-if="logo?.startsWith('i-')"
@@ -65,7 +65,7 @@ defineProps<{
 			</div>
 			<span
 				v-if="meta"
-				class="shrink-0 text-muted"
+				class="hidden shrink-0 text-muted sm:inline"
 			>{{ meta }}</span>
 		</div>
 

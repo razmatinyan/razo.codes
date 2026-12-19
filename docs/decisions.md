@@ -80,3 +80,4 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-19 | contact sender and recipient are constants in `shared/utils/contact.ts` instead of wrangler vars | shared by the worker and the dev handler |
 | 2026-12-19 | project and venture titles link out with the arrow next to the title, like experience: Sygen to its website, Nuxt email module to its GitHub repo (nuxt.com/modules/nuxt-email added to its links), Forrrow to byroose.razmatinyan28.workers.dev | owner request |
 | 2026-12-19 | telegram contact (https://t.me/razocodes) after phone: in the hero reach sentence next to email and phone, and as a footer icon button | owner request |
+| 2026-12-19 | below `sm`: header hidden; hero photo and entry logos (experience, projects, ventures) top-aligned; experience durations, project and venture statuses, and zeel platform launch/release dates hidden | owner request |

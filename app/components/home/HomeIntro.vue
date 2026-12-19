@@ -40,7 +40,7 @@ const reachSegments = computed(() => {
 
 <template>
 	<PageSection v-if="profile">
-		<div class="flex items-center gap-3">
+		<div class="flex items-start gap-3 sm:items-center">
 			<NuxtImg
 				:src="profile.photo"
 				:alt="profile.name"
