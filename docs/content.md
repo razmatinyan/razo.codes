@@ -18,7 +18,7 @@ Works are pieces of work shown in the selected work section, each with its own p
 | `description` | string | yes | short summary, used for seo |
 | `order` | number | no | sort order in selected work (ascending) |
 | `cover` | string | no | path to the cover image in `public/` |
-| `ogImage` | string | no | social preview image in `public/`, 1200x630; falls back to `/og.png` |
+| `ogImage` | string | no | social preview image in `public/`, 1200x630; falls back to `/og.jpg` |
 | `sitemap` | object | no | sitemap overrides (`lastmod`, `changefreq`, `priority`, `images`); set `sitemap: false` to leave a work out |
 | `year` | number | no | year of the project |
 | `stack` | string[] | no | technologies used |
@@ -34,7 +34,7 @@ Single-file `data` collections hold the text for each home page section, so cont
 
 | collection | file | contents |
 | --- | --- | --- |
-| `profile` | `content/profile.yml` | name, role, location, photo, cv path, `seo.description` (home meta description), `booking` (cal.com url for the header cta; empty scrolls to contact), bio, `reach` sentence, availability, hire text, contacts |
+| `profile` | `content/profile.yml` | name, role, location, photo, cv path, `seo.description` (home meta description), `seo.imageAlt` (alt text of the default og image), `booking` (cal.com url for the header cta; empty scrolls to contact), bio, `reach` sentence, availability, hire text, contacts |
 | `services` | `content/services.yml` | `items[]` with `title` and optional `description` |
 | `experience` | `content/experience.yml` | `items[]` with role, company, `logo`, dates, summary, highlights and `platforms[]` |
 | `ventures` | `content/ventures.yml` | companies the owner co-founded (Forrrow) with `logo` and optional `url`, kept separate from experience and projects |

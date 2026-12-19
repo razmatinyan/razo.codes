@@ -38,7 +38,7 @@ Indexing is on only for production builds (`site.indexable` follows `NUXT_SITE_E
 
 ## social images
 
-- Default: `public/og.png` (1200x630), set in `app.vue` with `twitter:card` `summary_large_image`.
+- Default: `public/og.jpg` (1200x630), set in `app.vue` with `twitter:card` `summary_large_image`. Its alt text is `profile.seo.imageAlt`; update it whenever the image text changes.
 - A work can set `ogImage` in its frontmatter (a path in `public/`, also 1200x630). Without it, the work page uses the default image.
 - Relative image paths are made absolute by seo utils.
 

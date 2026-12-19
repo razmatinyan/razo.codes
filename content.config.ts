@@ -38,6 +38,7 @@ export default defineContentConfig({
 				bio: z.array(z.string()),
 				seo: z.object({
 					description: z.string(),
+					imageAlt: z.string(),
 				}),
 				reach: z.string(),
 				availability: z.object({

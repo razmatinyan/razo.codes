@@ -87,3 +87,4 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-19 | home title stays `Razmik Matinyan · Senior software engineer`, no framework keywords | owner works with every stack, globally |
 | 2026-12-19 | home meta description lives in `profile.seo.description`: "Razmik Matinyan, senior software engineer, builds production web platforms and AI products end to end. Open to full-time, remote and freelance work worldwide." | written for search; stack-agnostic; under 160 characters |
 | 2026-12-19 | favicons from the new `logo.svg`: `favicon.ico` (16/32/48, transparent), `apple-touch-icon.png` and manifest icons (violet logo at 60% on `#09090b`), plus `site.webmanifest`; old `icon.svg` and `logo-color.svg` removed | owner request; ios and android need opaque raster icons |
+| 2026-12-19 | default social image is `public/og.jpg` (owner design, "Your next product starts with me"), replacing `og.png` | owner provided the new image |

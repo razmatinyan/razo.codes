@@ -7,10 +7,10 @@ const { data: stack } = await useAsyncData('stack', () => queryCollection('stack
 useIdentitySchema(profile, stack)
 
 useSeoMeta({
-	ogImage: '/og.png',
+	ogImage: '/og.jpg',
 	ogImageWidth: 1200,
 	ogImageHeight: 630,
-	ogImageAlt: () => profile.value?.name,
+	ogImageAlt: () => profile.value?.seo.imageAlt,
 	twitterCard: 'summary_large_image',
 })
 </script>
