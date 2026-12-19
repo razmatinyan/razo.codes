@@ -17,6 +17,7 @@ const { data: ventures } = await useAsyncData('ventures', () => queryCollection(
 					:subtitle="venture.role"
 					:meta="venture.status"
 					:logo="venture.logo"
+					:to="venture.url"
 					:description="venture.description"
 					:links="venture.links"
 				/>

@@ -1,6 +1,7 @@
 items:
   - name: Forrrow
     role: Co-founder
+    url: https://byroose.razmatinyan28.workers.dev/
     description: AI content creation and web development agency.
     status: In development
     logo: /logos/forrrow.svg

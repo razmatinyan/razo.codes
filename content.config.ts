@@ -91,6 +91,7 @@ export default defineContentConfig({
 				items: z.array(z.object({
 					name: z.string(),
 					role: z.string(),
+					url: z.string().optional(),
 					logo: z.string().optional(),
 					description: z.string(),
 					status: z.string(),
@@ -105,6 +106,7 @@ export default defineContentConfig({
 				items: z.array(z.object({
 					name: z.string(),
 					category: z.string(),
+					url: z.string().optional(),
 					logo: z.string().optional(),
 					logoColor: z.string().optional(),
 					description: z.string(),

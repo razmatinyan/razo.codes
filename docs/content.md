@@ -35,13 +35,14 @@ Single-file `data` collections hold the text for each home page section, so cont
 | `profile` | `content/profile.yml` | name, role, location, photo, cv path, `booking` (cal.com url for the header cta; empty scrolls to contact), bio, `reach` sentence, availability, hire text, contacts |
 | `services` | `content/services.yml` | `items[]` with `title` and optional `description` |
 | `experience` | `content/experience.yml` | `items[]` with role, company, `logo`, dates, summary, highlights and `platforms[]` |
-| `ventures` | `content/ventures.yml` | companies the owner co-founded (Forrrow) with `logo`, kept separate from experience and projects |
-| `projects` | `content/projects.yml` | personal projects (Sygen, Nuxt email module) with `category` and `logo` |
+| `ventures` | `content/ventures.yml` | companies the owner co-founded (Forrrow) with `logo` and optional `url`, kept separate from experience and projects |
+| `projects` | `content/projects.yml` | personal projects (Sygen, Nuxt email module) with `category`, `logo` and optional `url` |
 | `stack` | `content/stack.yml` | `groups[]` of `{ name, icon }`, icons from simple-icons |
 
 The exact fields are defined in `content.config.ts`. Copy was drafted from the owner's cv and is pending review.
 
 - `profile.reach` is a sentence with `{key}` placeholders. Each placeholder renders the contact with that `key` as an underlined inline link with its icon, showing `mention` if set, otherwise `label`. `{cv}` is reserved: it links to `profile.cv` and opens the pdf in a new tab.
+- An entry `url` (experience, ventures, projects) links the title, with an arrow right after it. Extra links go in `links[]` below the description.
 - Service titles stay short enough to fit on one line.
 - `logo` fields take a path in `public/logos/` (raster files are served as webp, svgs stay svg) or a simple-icons name (`i-simple-icons-nuxt`). Icon logos can set `logoColor` (projects). When empty, the entry shows the first letter of its name in the logo tile. Logos must read well on the dark tile (the zeel logo is white for this reason).
 - `profile.contacts[]` can set `logo` (a simple-icons brand logo). The footer shows `logo`, falling back to `icon`, in grey, turning white on hover.
