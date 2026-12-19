@@ -88,7 +88,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', snapIndicator))
 					:href="`/#${item.id}`"
 					:data-nav-id="item.id"
 					:aria-current="activeSection === item.id ? 'location' : undefined"
-					class="relative rounded-md px-2.5 py-1.5 text-base font-medium transition-colors sm:px-3"
+					class="relative rounded-md px-2 py-1.5 text-sm font-medium transition-colors sm:px-3 sm:text-base"
 					:class="highlightedSection === item.id ? 'text-highlighted' : 'text-muted'"
 					@mouseenter="hoveredSection = item.id"
 					@focus="hoveredSection = item.id"
