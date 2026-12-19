@@ -16,7 +16,8 @@ Personal portfolio website of razmik matinyan, served at https://razo.codes. It 
 | images | nuxt image |
 | fonts | nuxt fonts (registered by nuxt ui), inter only |
 | icons | nuxt icon (registered by nuxt ui), phosphor (`i-ph-*`) for ui, simple-icons (`i-simple-icons-*`) for brand logos only |
-| smooth scroll | lenis via the official `lenis/nuxt` module |
+| smooth scroll | lenis via the official `lenis/nuxt` module, with a custom scrollbar thumb |
+| contact form | nuxt ui form, `@nuxtjs/turnstile`, resend through the worker |
 | animation | gsap + scrolltrigger, driven by a custom plugin and composable |
 | lint + format | nuxt eslint with stylistic rules (no prettier) |
 | package manager | pnpm |
@@ -46,7 +47,10 @@ app/
   components/
     AppSmoothScroll.vue    lenis root instance synced to the gsap ticker
     AppHeader.vue          sticky pill nav scrolling to home sections
-    AppFooter.vue          minimal footer
+    AppScrollbar.vue       custom scrollbar thumb synced with lenis
+    LoadingSpinner.vue     svg spinner used in buttons
+    contact/ContactForm.vue  contact form posting to /api/contact
+    AppFooter.vue          line with contact buttons in the middle
     PageSection.vue        shared section layout and active-section tracking
     home/                  one component per home page section
     work/WorkCard.vue      selected work card
@@ -60,7 +64,11 @@ app/
     work/[slug].vue
   plugins/gsap.client.ts   registers scrolltrigger, provides $gsap
 shared/utils/github.ts     github graphql fetch, shared by app and worker
-worker/index.ts            cloudflare worker for /api/github-contributions
+shared/utils/contact.ts    contact message validation, shared by app and worker
+worker/index.ts            cloudflare worker routing /api/* requests
+worker/github.ts           /api/github-contributions
+worker/contact.ts          /api/contact (turnstile check, resend email)
+server/dev/contact.ts      dev-only /api/contact running worker/contact.ts without turnstile
 content/                   markdown and data files for nuxt content
 content.config.ts          collection definitions and schemas
 public/                    static assets (favicons, logo, og image)
@@ -94,7 +102,7 @@ These files are large. Search them with grep for the topic you need instead of r
 - Use phosphor icons (`i-ph-`) for all ui icons. Use simple-icons (`i-simple-icons-`) only for brand and technology logos. Both are bundled locally through `@iconify-json/ph` and `@iconify-json/simple-icons`.
 - Use only the inter font.
 - The site is dark-only. Never add light-mode styles, color mode switches or `dark:` variants.
-- Use `NuxtImg` / `NuxtPicture` for images, never raw `<img>`. Images are served as webp (set globally in `nuxt.config.ts`).
+- Use `NuxtImg` / `NuxtPicture` for images, never raw `<img>`. Raster images are served as webp (set globally in `nuxt.config.ts`). Svgs are never converted: pass `:provider="imageProvider(src)"` so they use the `none` provider.
 - Fetch content with `queryCollection` inside `useAsyncData`.
 - Animations must use `useGsap(setup, scope)` so they are scoped and reverted on unmount.
 - No comments in code. No all-caps rendered text; use sentence case.

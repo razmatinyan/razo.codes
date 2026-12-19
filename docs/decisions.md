@@ -27,7 +27,7 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-19 | works live at `/work/<slug>` (collection `works`, `content/works/`); personal projects are a separate section | works and personal projects are different things |
 | 2026-12-19 | first works: Zeel AI Studio, Forrrow website, Sygen, Nuxt email module | owner selection; more later |
 | 2026-12-19 | `simple-icons` allowed for brand and technology logos only; phosphor stays for ui icons | phosphor has no logos for nuxt, vue, typescript, etc. |
-| 2026-12-19 | all site images are webp, produced by nuxt image | owner request |
+| 2026-12-19 | all raster site images are webp, produced by nuxt image; svgs are served as the original svg | owner request |
 | 2026-12-19 | github contributions fetched at build time via the github graphql api, with a daily scheduled rebuild | static html, accurate counts, no client request |
 | 2026-12-19 | contact shows email, phone, linkedin, github and instagram | owner request |
 | 2026-12-19 | site says 6+ years of experience | owner request |
@@ -57,3 +57,23 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-19 | intro contact links are underlined | owner request |
 | 2026-12-19 | github section: titled "GitHub", last 26 weeks (replaces 12 months), fixed-size squares with 3px radius, dark hover tooltip, centered total | owner request |
 | 2026-12-19 | github section shows contributions since April (replaces 26 weeks); tooltip clamped inside the section | owner request: smaller squares, no clipped tooltips |
+| 2026-12-19 | github grid shows april to now, but the count stays the full-year total ("contributions in the last year") | owner correction |
+| 2026-12-19 | cv link lives in the intro sentence (`{cv}`), opens the pdf in a new tab; removed from contact | owner request |
+| 2026-12-19 | service titles are one line each | owner request |
+| 2026-12-19 | services added to the nav; nav text is 14px below `sm` so five items fit on phones | owner added the item; 16px overflowed at 390px |
+| 2026-12-19 | 3ds Max plugin listed as its own zeel platform entry (released nov 2026), after ai studio | owner request |
+| 2026-12-19 | work types moved from services to the intro as "Currently open to full-time, remote and freelance work." | owner request |
+| 2026-12-19 | contact section is a form (name, email, idea) instead of a contact list; full-width accent button with the owner's svg spinner while sending | owner request |
+| 2026-12-19 | contact form sends through resend from the worker (`/api/contact`) | owner choice |
+| 2026-12-19 | spam protection: cloudflare turnstile (`@nuxtjs/turnstile`, interaction-only, loaded when visible) plus a honeypot field | owner choice |
+| 2026-12-19 | custom thumb-only scrollbar synced with lenis; native scrollbar hidden on fine pointers | native scrollbar drag lagged against smooth scroll |
+| 2026-12-19 | contact emails sent from `noreply@razo.codes` to `contact@razo.codes`, received in the resend inbox (resend receiving, not cloudflare email routing) | owner reads mail in resend |
+| 2026-12-19 | site shows `razmatinyan28@gmail.com` as the public email; contact form messages bcc it; no webhook forwarder for direct mail to `contact@razo.codes` | resend has no built-in forwarding |
+| 2026-12-19 | form errors appear only after the first submit, then update live; native browser validation disabled | owner request |
+| 2026-12-19 | required field asterisks are grey (`text-dimmed`), not red | owner request |
+| 2026-12-19 | php listed under both languages and backend | owner request |
+| 2026-12-19 | logos in `public/logos/`; zeel logo white to fit the dark theme; nuxt email module uses the nuxt simple-icons logo in nuxt green | owner request |
+| 2026-12-19 | footer: grey line with bordered buttons in the middle: email (icon and address) then icon-only phone, linkedin, github, instagram, with tooltips; no copyright | owner-provided reference |
+| 2026-12-19 | footer buttons and logos are grey, white on hover (no brand colors) | owner request |
+| 2026-12-19 | `pnpm dev` sends real contact emails through a dev-only nitro handler that reuses the worker code; turnstile is skipped in dev | owner request |
+| 2026-12-19 | contact sender and recipient are constants in `shared/utils/contact.ts` instead of wrangler vars | shared by the worker and the dev handler |

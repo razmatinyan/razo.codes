@@ -73,6 +73,10 @@ A single page can override the transition with `definePageMeta({ pageTransition:
 
 `AppHeader.vue` animates one absolutely positioned indicator behind the nav items. Its target is the hovered item, falling back to the active section. Tweens run through `context().add()` of the header's `useGsap` context, use `overwrite: true` so fast hovers never stack, and become instant under `prefers-reduced-motion`. The indicator snaps into place on resize and once web fonts load.
 
+## scrollbar
+
+The native scrollbar is hidden on fine pointers and replaced by `AppScrollbar.vue`. The thumb height and position are recalculated on every lenis scroll event, on resize and when the body size changes. Dragging maps pointer movement to scroll position and jumps there immediately, bypassing lenis smoothing, which is what caused the lag with the native scrollbar.
+
 ## guidelines
 
 - Animate `transform` and `opacity` (`x`, `y`, `scale`, `autoAlpha`), never layout properties.

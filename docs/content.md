@@ -41,9 +41,12 @@ Single-file `data` collections hold the text for each home page section, so cont
 
 The exact fields are defined in `content.config.ts`. Copy was drafted from the owner's cv and is pending review.
 
-- `profile.reach` is a sentence with `{key}` placeholders. Each placeholder renders the contact with that `key` as an inline link with its icon, showing `mention` if set, otherwise `label`.
-- `logo` fields take a path in `public/images/` (served as webp). When empty, the entry shows the first letter of its name in the logo tile.
-- Work types are always listed in this order: full-time, remote, freelance.
+- `profile.reach` is a sentence with `{key}` placeholders. Each placeholder renders the contact with that `key` as an underlined inline link with its icon, showing `mention` if set, otherwise `label`. `{cv}` is reserved: it links to `profile.cv` and opens the pdf in a new tab.
+- Service titles stay short enough to fit on one line.
+- `logo` fields take a path in `public/logos/` (raster files are served as webp, svgs stay svg) or a simple-icons name (`i-simple-icons-nuxt`). Icon logos can set `logoColor` (projects). When empty, the entry shows the first letter of its name in the logo tile. Logos must read well on the dark tile (the zeel logo is white for this reason).
+- `profile.contacts[]` can set `logo` (a simple-icons brand logo). The footer shows `logo`, falling back to `icon`, in grey, turning white on hover.
+- The public email on the site is `razmatinyan28@gmail.com`. Contact form messages go to `contact@razo.codes` instead (see `docs/deployment.md`).
+- Work types are always listed in this order: full-time, remote, freelance. `profile.availability.types` renders in the intro as "Currently open to full-time, remote and freelance work."
 
 ## querying
 
