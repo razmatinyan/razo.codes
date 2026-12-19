@@ -5,7 +5,14 @@ export default defineNuxtConfig({
 		'@nuxt/image',
 		'@nuxt/content',
 		'lenis/nuxt',
+		'@nuxtjs/turnstile',
 	],
+
+	$development: {
+		serverHandlers: [
+			{ route: '/api/contact', method: 'post', handler: '~~/server/dev/contact.ts' },
+		],
+	},
 
 	devtools: { enabled: true },
 
