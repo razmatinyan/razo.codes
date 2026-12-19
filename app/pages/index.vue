@@ -1,10 +1,18 @@
 <script setup lang="ts">
 const { data: profile } = await useProfile()
 
-useSeoMeta({
-	title: () => profile.value ? `${profile.value.name} · ${profile.value.role}` : 'Razmik Matinyan',
-	description: () => profile.value?.bio[0],
+useHead({
+	titleTemplate: '%siteName %separator %s',
 })
+
+useSeoMeta({
+	title: () => profile.value?.role,
+	description: () => profile.value?.seo.description,
+})
+
+useSchemaOrg([
+	defineWebPage({ '@type': ['WebPage', 'ProfilePage'] }),
+])
 </script>
 
 <template>

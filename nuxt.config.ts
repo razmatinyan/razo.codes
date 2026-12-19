@@ -3,6 +3,7 @@ export default defineNuxtConfig({
 		'@nuxt/eslint',
 		'@nuxt/ui',
 		'@nuxt/image',
+		'@nuxtjs/seo',
 		'@nuxt/content',
 		'lenis/nuxt',
 		'@nuxtjs/turnstile',
@@ -35,6 +36,13 @@ export default defineNuxtConfig({
 	},
 
 	css: ['~/assets/css/main.css'],
+
+	site: {
+		url: 'https://razo.codes',
+		name: 'Razmik Matinyan',
+		separator: '·',
+		defaultLocale: 'en',
+	},
 
 	content: {
 		experimental: {
@@ -96,4 +104,8 @@ export default defineNuxtConfig({
 			},
 		},
 	},
+
+	ogImage: false,
+
+	skewProtection: false,
 })

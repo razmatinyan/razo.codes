@@ -1,0 +1,56 @@
+# seo
+
+SEO runs on the `@nuxtjs/seo` suite (v6). Everything is generated at build time with the rest of the static site.
+
+## site config
+
+`site` in `nuxt.config.ts` is the single source for the site url, name and title separator:
+
+| key | value |
+| --- | --- |
+| `url` | `https://razo.codes` (used for canonical urls, absolute og images, sitemap and schema ids) |
+| `name` | `Razmik Matinyan` (`og:site_name`, `%siteName` in titles) |
+| `separator` | `·` |
+| `defaultLocale` | `en` |
+
+Indexing is on only for production builds (`site.indexable` follows `NUXT_SITE_ENV`). Set `NUXT_SITE_ENV=staging` on preview builds to block indexing.
+
+## bundled modules
+
+| module | status | what it does here |
+| --- | --- | --- |
+| site config | on | shared config above |
+| seo utils | on | title template, canonical, `og:url`, `og:type`, `og:site_name`, absolute `og:image` urls, `og:title`/`og:description` inferred from title and description |
+| robots | on | `/robots.txt` (with the sitemap), `noindex` on the prerendered `404.html` |
+| sitemap | on | `/sitemap.xml` with every prerendered route; the `works` collection is registered with `defineSitemapSchema` |
+| schema.org | on | json-ld graph (see below) |
+| link checker | on | checks links during `pnpm generate` and reports broken ones (warnings, does not fail the build) |
+| ai ready | on | `/llms.txt` and markdown versions of pages for ai search engines |
+| og image | off (`ogImage: false`) | og images are static files provided by the owner |
+| skew protection | off (`skewProtection: false`) | not needed on a static site |
+
+## titles and descriptions
+
+- Template: `%s · Razmik Matinyan`. Work pages set only their title (`Sygen · Razmik Matinyan`).
+- The home page flips the template (`%siteName %separator %s`) and uses `profile.role`: `Razmik Matinyan · Senior software engineer`.
+- Home description: `profile.seo.description` in `content/profile.yml`, written for search snippets (about 155 to 160 characters, third person). Work descriptions come from each work's `description`.
+- Keep titles under about 60 characters.
+
+## social images
+
+- Default: `public/og.png` (1200x630), set in `app.vue` with `twitter:card` `summary_large_image`.
+- A work can set `ogImage` in its frontmatter (a path in `public/`, also 1200x630). Without it, the work page uses the default image.
+- Relative image paths are made absolute by seo utils.
+
+## structured data
+
+| node | where | source |
+| --- | --- | --- |
+| `Person` (site identity, `/#identity`) | every page, `useIdentitySchema` in `app.vue` | `profile`: name, role, seo description, photo, email, phone, location as `PostalAddress`, `https://` contacts as `sameAs`; `stack` item names as `knowsAbout` |
+| `WebSite` | every page | added by the module, published by the person |
+| `WebPage` + `ProfilePage` | home | `pages/index.vue`, main entity is the person |
+| `WebPage`, `BreadcrumbList`, `CreativeWork` | work pages | `useWorkSchema` in `pages/work/[slug].vue`: Home > Work > title; the work has name, description, category, year, stack as keywords, image, external links as `sameAs`, and the person as author |
+
+## checking
+
+After `pnpm generate`, check `.output/public/robots.txt`, `sitemap.xml`, `llms.txt` and the `<head>` of `index.html` and a work page. Validate the json-ld with the rich results test (https://search.google.com/test/rich-results) and social previews with https://www.opengraph.xyz.

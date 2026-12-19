@@ -15,6 +15,7 @@ Nuxt content v3 stores parsed content in sqlite at build time, using node's buil
 | `@nuxt/eslint` | linting and formatting | stylistic rules enabled; formats in place of prettier |
 | `@nuxt/ui` | components, tailwind css v4, theming | also registers `@nuxt/icon` and `@nuxt/fonts` |
 | `@nuxt/image` | optimized images | `ipx` provider; webp output by default (`image.ipx.modifiers.format`); images are prerendered on generate. Svgs skip ipx: `imageProvider(src)` (`app/utils/images.ts`) returns the built-in `none` provider for `.svg` sources, so they are served untouched |
+| `@nuxtjs/seo` | seo suite: site config, robots, sitemap, schema.org, seo utils, link checker, ai ready | og image and skew protection disabled; see `seo.md` |
 | `@nuxt/content` | markdown and data content | collections in `content.config.ts` |
 | `lenis/nuxt` | smooth scroll | official module; provides `VueLenis` and `useLenis` |
 | `@nuxtjs/turnstile` | spam protection for the contact form | installs `@nuxt/scripts`; the widget loads only when the form is visible; dev uses cloudflare's always-pass test key |
@@ -45,4 +46,5 @@ UApp
 - `app/components/contact/ContactForm.vue`: nuxt ui `UForm` with name, email and message, validated by `validateContactMessage` (errors appear only after the first submit, then update live as fields change; native browser validation is off with `novalidate`; required asterisks are dimmed grey). The turnstile widget renders only outside dev.. It posts to `/api/contact` with a hidden honeypot field (`website`) and a turnstile token, shows `LoadingSpinner` in the button while sending and reports the result with a toast.
 - `shared/utils/`: code used by both the app and the worker (`github.ts`, `contact.ts`), auto-imported in the app.
 - `worker/`: the cloudflare worker, split into `index.ts` (routing), `github.ts`, `contact.ts` and `env.ts` (bindings).
+- `app/composables/useIdentitySchema.ts` and `useWorkSchema.ts`: schema.org json-ld for the site identity and work pages (see `seo.md`).
 - `public/`: static files served from the root (`/favicon.ico`, `/og.png`, `/razmik-matinyan-cv.pdf`). Images live in `public/images/`.

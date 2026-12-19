@@ -16,6 +16,7 @@ Personal portfolio website of razmik matinyan, served at https://razo.codes. It 
 | images | nuxt image |
 | fonts | nuxt fonts (registered by nuxt ui), inter only |
 | icons | nuxt icon (registered by nuxt ui), phosphor (`i-ph-*`) for ui, simple-icons (`i-simple-icons-*`) for brand logos only |
+| seo | `@nuxtjs/seo` (sitemap, robots, schema.org, seo utils, link checker, ai ready) |
 | smooth scroll | lenis via the official `lenis/nuxt` module, with a custom scrollbar thumb |
 | contact form | nuxt ui form, `@nuxtjs/turnstile`, resend through the worker |
 | animation | gsap + scrolltrigger, driven by a custom plugin and composable |
@@ -58,6 +59,8 @@ app/
     useGsap.ts             gsap access, scoped context lifecycle, lazy plugins
     useGithubContributions.ts  build-time github data, refreshed from the worker
     usePageTransition.ts   gsap-driven page transition hooks
+    useIdentitySchema.ts   person json-ld from the profile
+    useWorkSchema.ts       work page json-ld and breadcrumbs
   layouts/default.vue
   pages/
     index.vue
@@ -82,6 +85,7 @@ docs/llms/                 local, gitignored llms.txt references for nuxt and nu
 - `docs/animations.md`: gsap, lenis and page transitions, with usage patterns
 - `docs/content.md`: nuxt content collections and how to add content
 - `docs/theming.md`: colors, dark-only mode, font, icons
+- `docs/seo.md`: seo modules, titles, social images and structured data
 - `docs/deployment.md`: static generation and cloudflare deployment
 - `docs/decisions.md`: log of every agreed decision
 

@@ -81,3 +81,8 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-19 | project and venture titles link out with the arrow next to the title, like experience: Sygen to its website, Nuxt email module to its GitHub repo (nuxt.com/modules/nuxt-email added to its links), Forrrow to byroose.razmatinyan28.workers.dev | owner request |
 | 2026-12-19 | telegram contact (https://t.me/razocodes) after phone: in the hero reach sentence next to email and phone, and as a footer icon button | owner request |
 | 2026-12-19 | below `sm`: header hidden; hero photo and entry logos (experience, projects, ventures) top-aligned; experience durations, project and venture statuses, and zeel platform launch/release dates hidden | owner request |
+| 2026-12-19 | seo via the `@nuxtjs/seo` suite; og image and skew protection modules disabled; ai ready (`llms.txt`) enabled | owner choice; prefer nuxt modules |
+| 2026-12-19 | social images are static files from the owner: `public/og.png` by default, optional `ogImage` per work, both 1200x630 | owner will design them |
+| 2026-12-19 | json-ld: person (with email and phone) and website on every page, profile page on home, creative work and breadcrumbs (home > work > title) on work pages | owner choice |
+| 2026-12-19 | home title stays `Razmik Matinyan · Senior software engineer`, no framework keywords | owner works with every stack, globally |
+| 2026-12-19 | home meta description lives in `profile.seo.description`: "Razmik Matinyan, senior software engineer, builds production web platforms and AI products end to end. Open to full-time, remote and freelance work worldwide." | written for search; stack-agnostic; under 160 characters |

@@ -7,6 +7,8 @@ booking: 'https://cal.com/razmik-matinyan/book-a-free-call'
 bio:
   - I'm a senior software engineer with 6+ years of experience building and running production web platforms, from architecture to launch and beyond.
   - Most recently I built an AI image-generation platform that reached 4,000+ users and 10,000+ generated images in its first two months.
+seo:
+  description: Razmik Matinyan, senior software engineer, builds production web platforms and AI products end to end. Open to full-time, remote and freelance work worldwide.
 reach: Say hello by dropping me an {email}, giving me a call at {phone} or messaging me on {telegram}. If you're curious about my work, explore my code on {github}. I'm also active on {linkedin} and {instagram}. Want the whole story in one place? Flip through my {cv}.
 availability:
   types:

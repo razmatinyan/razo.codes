@@ -1,4 +1,5 @@
 import { defineCollection, defineContentConfig, z } from '@nuxt/content'
+import { defineSitemapSchema } from '@nuxtjs/seo/content'
 
 const link = z.object({
 	label: z.string(),
@@ -17,9 +18,11 @@ export default defineContentConfig({
 				order: z.number().default(0),
 				category: z.string().optional(),
 				cover: z.string().optional(),
+				ogImage: z.string().optional(),
 				year: z.number().optional(),
 				stack: z.array(z.string()).default([]),
 				links: z.array(link).default([]),
+				sitemap: defineSitemapSchema({ z, name: 'works' }),
 			}),
 		}),
 		profile: defineCollection({
@@ -33,6 +36,9 @@ export default defineContentConfig({
 				cv: z.string(),
 				booking: z.string().optional(),
 				bio: z.array(z.string()),
+				seo: z.object({
+					description: z.string(),
+				}),
 				reach: z.string(),
 				availability: z.object({
 					types: z.array(z.string()),

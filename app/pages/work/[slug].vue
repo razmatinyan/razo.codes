@@ -10,9 +10,15 @@ if (!work.value) {
 }
 
 useSeoMeta({
-	title: `${work.value.title} · Razmik Matinyan`,
+	title: work.value.title,
 	description: work.value.description,
+	...work.value.ogImage && {
+		ogImage: work.value.ogImage,
+		ogImageAlt: work.value.title,
+	},
 })
+
+useWorkSchema(work.value)
 </script>
 
 <template>
