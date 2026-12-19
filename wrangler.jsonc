@@ -1,12 +1,15 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "razo-codes",
-  "compatibility_date": "2026-07-15",
-  "observability": {
-    "enabled": true
-  },
-  "assets": {
-    "directory": "./.output/public",
-    "not_found_handling": "404-page"
-  }
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "razo-codes",
+	"main": "./worker/index.ts",
+	"compatibility_date": "2026-07-15",
+	"observability": {
+		"enabled": true
+	},
+	"assets": {
+		"directory": "./.output/public",
+		"binding": "ASSETS",
+		"not_found_handling": "404-page",
+		"run_worker_first": ["/api/*"]
+	}
 }
