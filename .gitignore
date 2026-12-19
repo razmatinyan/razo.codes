@@ -29,3 +29,6 @@ logs
 
 # local ai references
 docs/llms/
+
+# design references
+docs/design/

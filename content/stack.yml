@@ -1,0 +1,59 @@
+groups:
+  - label: Languages
+    items:
+      - name: TypeScript
+        icon: i-simple-icons-typescript
+      - name: JavaScript
+        icon: i-simple-icons-javascript
+      - name: Go
+        icon: i-simple-icons-go
+  - label: Frontend
+    items:
+      - name: Vue
+        icon: i-simple-icons-vuedotjs
+      - name: Nuxt
+        icon: i-simple-icons-nuxt
+      - name: Next.js
+        icon: i-simple-icons-nextdotjs
+      - name: Tailwind CSS
+        icon: i-simple-icons-tailwindcss
+  - label: Backend
+    items:
+      - name: PHP
+        icon: i-simple-icons-php
+      - name: Node.js
+        icon: i-simple-icons-nodedotjs
+      - name: Express
+        icon: i-simple-icons-express
+  - label: Databases
+    items:
+      - name: MySQL
+        icon: i-simple-icons-mysql
+      - name: PostgreSQL
+        icon: i-simple-icons-postgresql
+      - name: MongoDB
+        icon: i-simple-icons-mongodb
+      - name: Supabase
+        icon: i-simple-icons-supabase
+  - label: AI
+    items:
+      - name: Claude
+        icon: i-simple-icons-claude
+      - name: OpenAI
+        icon: i-simple-icons-openai
+      - name: Google AI Studio
+        icon: i-simple-icons-googlegemini
+  - label: Tools
+    items:
+      - name: Docker
+        icon: i-simple-icons-docker
+      - name: GitHub Actions
+        icon: i-simple-icons-githubactions
+      - name: Stripe
+        icon: i-simple-icons-stripe
+      - name: Sentry
+        icon: i-simple-icons-sentry
+      - name: Vitest
+        icon: i-simple-icons-vitest
+      - name: Playwright
+        icon: i-simple-icons-playwright

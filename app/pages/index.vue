@@ -1,25 +1,22 @@
 <script setup lang="ts">
-const { data: projects } = await useAsyncData('projects', () =>
-	queryCollection('projects').order('order', 'ASC').select('title', 'path').all(),
-)
+const { data: profile } = await useProfile()
 
 useSeoMeta({
-	title: 'Razmik Matinyan',
+	title: () => profile.value ? `${profile.value.name} · ${profile.value.role}` : 'Razmik Matinyan',
+	description: () => profile.value?.bio[0],
 })
 </script>
 
 <template>
-	<main>
-		<h1>Razmik Matinyan</h1>
-		<ul>
-			<li
-				v-for="project in projects"
-				:key="project.path"
-			>
-				<NuxtLink :to="project.path">
-					{{ project.title }}
-				</NuxtLink>
-			</li>
-		</ul>
+	<main class="space-y-24 pt-40 sm:space-y-32 sm:pt-48">
+		<HomeIntro />
+		<HomeWork />
+		<HomeServices />
+		<HomeExperience />
+		<HomeVentures />
+		<HomeProjects />
+		<HomeStack />
+		<HomeGithub />
+		<HomeContact />
 	</main>
 </template>

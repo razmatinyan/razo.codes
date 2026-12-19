@@ -1,0 +1,52 @@
+<script setup lang="ts">
+defineProps<{
+	title: string
+	description?: string
+	path: string
+	category?: string
+	cover?: string
+}>()
+</script>
+
+<template>
+	<NuxtLink
+		:to="path"
+		class="group block"
+	>
+		<div class="flex aspect-4/3 items-center justify-center overflow-hidden rounded-xl border border-default bg-elevated/50 transition-colors group-hover:bg-elevated">
+			<NuxtImg
+				v-if="cover"
+				:src="cover"
+				:alt="title"
+				width="960"
+				height="720"
+				sizes="100vw sm:50vw lg:480px"
+				loading="lazy"
+				class="size-full object-cover"
+			/>
+			<span
+				v-else
+				class="text-base text-dimmed"
+			>
+				{{ title }}
+			</span>
+		</div>
+		<div class="mt-3 flex items-baseline justify-between gap-4 text-base">
+			<h3 class="font-medium text-highlighted">
+				{{ title }}
+			</h3>
+			<span
+				v-if="category"
+				class="shrink-0 text-sm text-muted"
+			>
+				{{ category }}
+			</span>
+		</div>
+		<p
+			v-if="description"
+			class="mt-1 text-base text-muted"
+		>
+			{{ description }}
+		</p>
+	</NuxtLink>
+</template>

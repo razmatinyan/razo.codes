@@ -1,0 +1,21 @@
+items:
+  - name: Sygen
+    category: Color system generator
+    logo: ''
+    description: Design system colors generator. Start from a brand color and get a complete, accessible UI color system, ready to paste into Figma or code.
+    status: Released Sep 2026
+    links:
+      - label: Website
+        to: https://sygen.razmatinyan28.workers.dev/
+      - label: GitHub
+        to: https://github.com/razmatinyan/sygen.app
+  - name: Nuxt email module
+    category: Nuxt module
+    logo: ''
+    description: Provider-agnostic transactional email module for Nuxt 4, with Vue-powered templates and type-safe server composables.
+    status: Open source
+    links:
+      - label: GitHub
+        to: https://github.com/razmatinyan/nuxt-email
+      - label: npm
+        to: https://www.npmjs.com/package/@razmatinyan/nuxt-email

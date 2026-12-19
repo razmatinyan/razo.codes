@@ -2,7 +2,9 @@
 
 ## rendering
 
-The site is fully static. `pnpm generate` prerenders every route into `.output/public`, and nitro crawls links starting from `/`, so every project page linked from the index is prerendered automatically. There are no server routes and no runtime database.
+The site is fully static. `pnpm generate` prerenders every route into `.output/public`, and nitro crawls links starting from `/`, so every work page linked from the index is prerendered automatically. There are no nuxt server routes and no runtime database.
+
+The only runtime code is a small cloudflare worker (`worker/index.ts`) that serves `/api/github-contributions`. Every other request goes straight to the static assets. Nitro's cloudflare preset is not used, because it would force nuxt content onto a d1 database.
 
 Nuxt content v3 stores parsed content in sqlite at build time, using node's built-in `node:sqlite` through `content.experimental.sqliteConnector: 'native'`, so no `better-sqlite3` native build is needed. On the client, content queries made during client-side navigation are served from the prerendered payloads.
 
@@ -12,7 +14,7 @@ Nuxt content v3 stores parsed content in sqlite at build time, using node's buil
 | --- | --- | --- |
 | `@nuxt/eslint` | linting and formatting | stylistic rules enabled; formats in place of prettier |
 | `@nuxt/ui` | components, tailwind css v4, theming | also registers `@nuxt/icon` and `@nuxt/fonts` |
-| `@nuxt/image` | optimized images | `ipx` provider; images are prerendered on generate |
+| `@nuxt/image` | optimized images | `ipx` provider; webp output by default (`image.ipx.modifiers.format`); images are prerendered on generate |
 | `@nuxt/content` | markdown and data content | collections in `content.config.ts` |
 | `lenis/nuxt` | smooth scroll | official module; provides `VueLenis` and `useLenis` |
 
@@ -34,4 +36,10 @@ UApp
 - `app/plugins/`: `.client.ts` suffix for browser-only plugins.
 - `app/utils/`: pure helpers, auto-imported.
 - `content/`: content files, mirroring collection sources.
-- `public/`: static files served from the root (`/favicon.ico`, `/og.png`).
+- `app/plugins/click-sound.client.ts`: plays `public/sounds/click.mp3` (Kenney click-003, cc0, via soundcn) on every click on a button or link, through the web audio api.
+- `app/components/home/`: one component per home page section (`HomeIntro`, `HomeWork`, `HomeServices`, `HomeExperience`, `HomeVentures`, `HomeProjects`, `HomeStack`, `HomeGithub`, `HomeContact`), plus `HomeEntry`, the shared row (logo tile, name, subtitle, meta on the right, then details) used by experience, ventures and projects.
+- `app/components/PageSection.vue`: shared section layout. Default: a centered 42rem column with the label on the left on desktop. `wide`: full `max-w-264` (66rem) width with the label above. An `id` makes the section a nav target.
+- `app/components/AppHeader.vue`: fixed pill nav plus a separate "Book a free call" button of the same height (hidden below `sm`). It opens `profile.booking` when set, otherwise it scrolls to contact. `useActiveSection` marks the last nav section whose top has passed 40% of the viewport, or the last one at the bottom of the page. A gsap-animated indicator glides to the hovered item, or to the active one when nothing is hovered.
+- `shared/utils/`: code used by both the app and the worker (`github.ts`), auto-imported in the app.
+- `worker/`: the cloudflare worker script.
+- `public/`: static files served from the root (`/favicon.ico`, `/og.png`, `/razmik-matinyan-cv.pdf`). Images live in `public/images/`.

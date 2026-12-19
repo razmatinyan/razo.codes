@@ -1,0 +1,47 @@
+name: Razmik Matinyan
+role: Senior software engineer
+location: Yerevan, Armenia
+photo: /images/razmik.jpg
+cv: /razmik-matinyan-cv.pdf
+booking: ''
+bio:
+  - I'm a senior software engineer with 6+ years of experience building and running production web platforms, from architecture to launch and beyond.
+  - Most recently I built an AI image-generation platform that reached 4,000+ users and 10,000+ generated images in its first two months.
+reach: Say hello by dropping me an {email} or giving me a call at {phone}. If you're curious about my work, explore my code on {github}. I'm also active on {linkedin} and {instagram}.
+availability:
+  types:
+    - Full-time
+    - Remote
+    - Freelance
+hire:
+  title: Work with me
+  text:
+    - I'm open to full-time positions, remote roles and freelance projects.
+    - Whether you need a web platform built from scratch, AI features added to your product or a legacy codebase brought back to life, let's talk.
+contacts:
+  - key: email
+    label: Email
+    value: razmatinyan28@gmail.com
+    to: mailto:razmatinyan28@gmail.com
+    icon: i-ph-envelope-simple
+  - key: phone
+    label: Phone
+    mention: +374 98 109 918
+    value: +374 98 109 918
+    to: tel:+37498109918
+    icon: i-ph-phone
+  - key: linkedin
+    label: LinkedIn
+    value: razmatinyan
+    to: https://www.linkedin.com/in/razmatinyan
+    icon: i-ph-linkedin-logo
+  - key: github
+    label: GitHub
+    value: razmatinyan
+    to: https://github.com/razmatinyan
+    icon: i-ph-github-logo
+  - key: instagram
+    label: Instagram
+    value: razo.codes
+    to: https://www.instagram.com/razo.codes/
+    icon: i-ph-instagram-logo

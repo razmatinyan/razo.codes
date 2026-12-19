@@ -23,3 +23,37 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-18 | code style: tabs (width 4), single quotes, no semicolons, arrow parens as needed | matches owner's personal style |
 | 2026-12-18 | eslint formats css too via `eslint-plugin-format`; workspace disables the prettier extension | ctrl+s must format consistently with `lint:fix` |
 | 2026-12-18 | editor config targets zed (`.zed/settings.json`); vs code settings removed | owner uses zed only |
+| 2026-12-19 | `.gitattributes` forces lf line endings (`* text=auto eol=lf`) | `core.autocrlf=true` on windows would otherwise flip files to crlf |
+| 2026-12-19 | works live at `/work/<slug>` (collection `works`, `content/works/`); personal projects are a separate section | works and personal projects are different things |
+| 2026-12-19 | first works: Zeel AI Studio, Forrrow website, Sygen, Nuxt email module | owner selection; more later |
+| 2026-12-19 | `simple-icons` allowed for brand and technology logos only; phosphor stays for ui icons | phosphor has no logos for nuxt, vue, typescript, etc. |
+| 2026-12-19 | all site images are webp, produced by nuxt image | owner request |
+| 2026-12-19 | github contributions fetched at build time via the github graphql api, with a daily scheduled rebuild | static html, accurate counts, no client request |
+| 2026-12-19 | contact shows email, phone, linkedin, github and instagram | owner request |
+| 2026-12-19 | site says 6+ years of experience | owner request |
+| 2026-12-19 | home page text lives in single-file nuxt content data collections (`profile`, `services`, `experience`, `ventures`, `projects`, `stack`) | edit content without touching components |
+| 2026-12-19 | personal projects: Sygen and Nuxt email module; Forrrow shown separately as a co-founded venture | owner request |
+| 2026-12-19 | nav: work, experience, projects, contact, scrolling to home page sections | owner approved |
+| 2026-12-19 | github graph shows the last 12 months | owner request |
+| 2026-12-19 | design reference kept in `docs/design/` (gitignored), not in `public/`; photo moved to `public/images/` | keep the reference out of the published site |
+| 2026-12-19 | github contributions: prerendered at build, refreshed in the browser from `/api/github-contributions`, a small cloudflare worker with a one-hour edge cache | live data without rebuilds; nitro's cloudflare preset would force a d1 database for nuxt content |
+| 2026-12-19 | home layout follows the reference: 40rem centered column with left labels, wide two-column work grid, fixed pill header | owner-provided reference |
+| 2026-12-19 | body text is 16px (`text-base`); small meta text is 14px (`text-sm`) | owner request |
+| 2026-12-19 | column 42rem, wide container 66rem | owner asked for a slightly wider layout |
+| 2026-12-19 | no buttons in the intro; "Get in touch" call to action lives in the header | owner request |
+| 2026-12-19 | nav hover and active share one gliding gsap indicator; active follows the section reached on scroll | owner request |
+| 2026-12-19 | stack logos 24px in 48px tiles with instant tooltips | owner request |
+| 2026-12-19 | every radius is 0.125rem (theme tokens and `--ui-radius`) | owner request |
+| 2026-12-19 | header cta "Book a free call", separate from the nav, same height; cal.com link goes in `profile.booking` later | stronger call to action |
+| 2026-12-19 | intro: no buttons, no availability badge; a contact sentence with inline icon links | owner request |
+| 2026-12-19 | download cv is a document icon with the label below it, in the contact section | owner request |
+| 2026-12-19 | toasts have no progress bar | owner request |
+| 2026-12-19 | click sound on every button and link (kenney click-003, cc0) | owner request |
+| 2026-12-19 | experience, ventures and projects share one row style: logo tile, name, subtitle, date or status on the right | owner-provided reference |
+| 2026-12-19 | stack: php under backend; databases separate; each group is a title with logos below, violet on hover | owner request |
+| 2026-12-19 | work types ordered full-time, remote, freelance | owner request |
+| 2026-12-19 | all radius tokens point to `--ui-radius`, the single radius control | editing `--ui-radius` must change every radius |
+| 2026-12-19 | header cta back inside the nav pill | owner request |
+| 2026-12-19 | intro contact links are underlined | owner request |
+| 2026-12-19 | github section: titled "GitHub", last 26 weeks (replaces 12 months), fixed-size squares with 3px radius, dark hover tooltip, centered total | owner request |
+| 2026-12-19 | github section shows contributions since April (replaces 26 weeks); tooltip clamped inside the section | owner request: smaller squares, no clipped tooltips |

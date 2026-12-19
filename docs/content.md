@@ -4,31 +4,52 @@ Content is managed with nuxt content v3. Collections are defined in `content.con
 
 ## collections
 
-### projects
+### works
+
+Works are pieces of work shown in the selected work section, each with its own page. They are not the same as personal projects (ventures like Forrrow or Sygen), which get their own section.
 
 - type: `page` (each file becomes a route)
-- source: `content/projects/*.md`
-- route: `/projects/<file-name>`, rendered by `app/pages/projects/[slug].vue`
+- source: `content/works/*.md` with prefix `/work`
+- route: `/work/<file-name>`, rendered by `app/pages/work/[slug].vue`
 
 | field | type | required | description |
 | --- | --- | --- | --- |
 | `title` | string | yes | project title (sentence case) |
 | `description` | string | yes | short summary, used for seo |
-| `order` | number | no | sort order on the index (ascending) |
+| `order` | number | no | sort order in selected work (ascending) |
 | `cover` | string | no | path to the cover image in `public/` |
 | `year` | number | no | year of the project |
 | `stack` | string[] | no | technologies used |
 | `links` | `{ label, to }[]` | no | external links |
 
-`content/projects/example.md` is a placeholder and will be replaced with real projects.
+`content/works/example.md` is a placeholder. Planned works: Zeel AI Studio, Forrrow website, Sygen, Nuxt email module.
 
 The schema is provisional and will change once the owner provides real content.
+
+### home page data
+
+Single-file `data` collections hold the text for each home page section, so content can be edited without touching components. Query them with `queryCollection('<name>').first()`.
+
+| collection | file | contents |
+| --- | --- | --- |
+| `profile` | `content/profile.yml` | name, role, location, photo, cv path, `booking` (cal.com url for the header cta; empty scrolls to contact), bio, `reach` sentence, availability, hire text, contacts |
+| `services` | `content/services.yml` | `items[]` with `title` and optional `description` |
+| `experience` | `content/experience.yml` | `items[]` with role, company, `logo`, dates, summary, highlights and `platforms[]` |
+| `ventures` | `content/ventures.yml` | companies the owner co-founded (Forrrow) with `logo`, kept separate from experience and projects |
+| `projects` | `content/projects.yml` | personal projects (Sygen, Nuxt email module) with `category` and `logo` |
+| `stack` | `content/stack.yml` | `groups[]` of `{ name, icon }`, icons from simple-icons |
+
+The exact fields are defined in `content.config.ts`. Copy was drafted from the owner's cv and is pending review.
+
+- `profile.reach` is a sentence with `{key}` placeholders. Each placeholder renders the contact with that `key` as an inline link with its icon, showing `mention` if set, otherwise `label`.
+- `logo` fields take a path in `public/images/` (served as webp). When empty, the entry shows the first letter of its name in the logo tile.
+- Work types are always listed in this order: full-time, remote, freelance.
 
 ## querying
 
 ```ts
-const { data } = await useAsyncData('projects', () =>
-  queryCollection('projects').order('order', 'ASC').all(),
+const { data } = await useAsyncData('works', () =>
+  queryCollection('works').order('order', 'ASC').all(),
 )
 ```
 

@@ -3,7 +3,7 @@ const pageTransition = usePageTransition()
 </script>
 
 <template>
-	<UApp>
+	<UApp :toaster="{ progress: false }">
 		<AppSmoothScroll>
 			<NuxtLayout>
 				<NuxtPage :transition="pageTransition" />

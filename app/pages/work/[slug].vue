@@ -1,26 +1,117 @@
 <script setup lang="ts">
 const route = useRoute()
 
-const { data: project } = await useAsyncData(route.path, () =>
-	queryCollection('projects').path(route.path).first(),
+const { data: work } = await useAsyncData(route.path, () =>
+	queryCollection('works').path(route.path).first(),
 )
 
-if (!project.value) {
-	throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true })
+if (!work.value) {
+	throw createError({ statusCode: 404, statusMessage: 'Work not found', fatal: true })
 }
 
 useSeoMeta({
-	title: project.value.title,
-	description: project.value.description,
+	title: `${work.value.title} · Razmik Matinyan`,
+	description: work.value.description,
 })
 </script>
 
 <template>
-	<main v-if="project">
-		<NuxtLink to="/">
-			Back
-		</NuxtLink>
-		<h1>{{ project.title }}</h1>
-		<ContentRenderer :value="project" />
+	<main
+		v-if="work"
+		class="space-y-12 pt-28"
+	>
+		<PageSection>
+			<NuxtLink
+				to="/#work"
+				class="inline-flex items-center gap-1.5 text-base text-muted transition-colors hover:text-highlighted"
+			>
+				<UIcon
+					name="i-ph-arrow-left"
+					class="size-4"
+				/>
+				Back
+			</NuxtLink>
+
+			<h1 class="mt-8 text-2xl font-semibold text-highlighted">
+				{{ work.title }}
+			</h1>
+			<p class="mt-2 text-muted">
+				{{ work.description }}
+			</p>
+
+			<dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4 text-base">
+				<div v-if="work.category">
+					<dt class="text-muted">
+						Type
+					</dt>
+					<dd class="mt-1 text-highlighted">
+						{{ work.category }}
+					</dd>
+				</div>
+				<div v-if="work.year">
+					<dt class="text-muted">
+						Year
+					</dt>
+					<dd class="mt-1 text-highlighted">
+						{{ work.year }}
+					</dd>
+				</div>
+				<div v-if="work.links.length">
+					<dt class="text-muted">
+						Links
+					</dt>
+					<dd class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+						<NuxtLink
+							v-for="link in work.links"
+							:key="link.to"
+							:to="link.to"
+							:target="linkTarget(link.to)"
+							class="inline-flex items-center gap-1 text-highlighted transition-colors hover:text-primary"
+						>
+							{{ link.label }}
+							<UIcon
+								name="i-ph-arrow-up-right"
+								class="size-3.5"
+							/>
+						</NuxtLink>
+					</dd>
+				</div>
+			</dl>
+
+			<ul
+				v-if="work.stack.length"
+				class="mt-6 flex flex-wrap gap-1.5"
+			>
+				<li
+					v-for="tech in work.stack"
+					:key="tech"
+				>
+					<UBadge
+						:label="tech"
+						color="neutral"
+						variant="subtle"
+					/>
+				</li>
+			</ul>
+		</PageSection>
+
+		<PageSection
+			v-if="work.cover"
+			wide
+		>
+			<NuxtImg
+				:src="work.cover"
+				:alt="work.title"
+				width="1920"
+				height="1440"
+				sizes="100vw lg:976px"
+				preload
+				class="w-full rounded-xl border border-default"
+			/>
+		</PageSection>
+
+		<PageSection>
+			<ContentRenderer :value="work" />
+		</PageSection>
 	</main>
 </template>

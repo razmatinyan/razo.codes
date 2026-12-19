@@ -39,6 +39,10 @@ export default defineNuxtConfig({
 		colorMode: false,
 	},
 
+	runtimeConfig: {
+		githubToken: '',
+	},
+
 	compatibilityDate: '2026-12-18',
 
 	nitro: {
@@ -72,7 +76,16 @@ export default defineNuxtConfig({
 
 	icon: {
 		serverBundle: {
-			collections: ['ph'],
+			collections: ['ph', 'simple-icons'],
+		},
+	},
+
+	image: {
+		format: ['webp'],
+		ipx: {
+			modifiers: {
+				format: 'webp',
+			},
 		},
 	},
 })

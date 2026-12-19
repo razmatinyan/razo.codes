@@ -15,7 +15,7 @@ Personal portfolio website of razmik matinyan, served at https://razo.codes. It 
 | content | nuxt content v3 (native node sqlite connector) |
 | images | nuxt image |
 | fonts | nuxt fonts (registered by nuxt ui), inter only |
-| icons | nuxt icon (registered by nuxt ui), phosphor (`i-ph-*`) only |
+| icons | nuxt icon (registered by nuxt ui), phosphor (`i-ph-*`) for ui, simple-icons (`i-simple-icons-*`) for brand logos only |
 | smooth scroll | lenis via the official `lenis/nuxt` module |
 | animation | gsap + scrolltrigger, driven by a custom plugin and composable |
 | lint + format | nuxt eslint with stylistic rules (no prettier) |
@@ -45,14 +45,22 @@ app/
   assets/css/main.css      tailwind, nuxt ui, lenis css, theme tokens
   components/
     AppSmoothScroll.vue    lenis root instance synced to the gsap ticker
+    AppHeader.vue          sticky pill nav scrolling to home sections
+    AppFooter.vue          minimal footer
+    PageSection.vue        shared section layout and active-section tracking
+    home/                  one component per home page section
+    work/WorkCard.vue      selected work card
   composables/
     useGsap.ts             gsap access, scoped context lifecycle, lazy plugins
+    useGithubContributions.ts  build-time github data, refreshed from the worker
     usePageTransition.ts   gsap-driven page transition hooks
   layouts/default.vue
   pages/
     index.vue
-    projects/[slug].vue
+    work/[slug].vue
   plugins/gsap.client.ts   registers scrolltrigger, provides $gsap
+shared/utils/github.ts     github graphql fetch, shared by app and worker
+worker/index.ts            cloudflare worker for /api/github-contributions
 content/                   markdown and data files for nuxt content
 content.config.ts          collection definitions and schemas
 public/                    static assets (favicons, logo, og image)
@@ -83,10 +91,10 @@ These files are large. Search them with grep for the topic you need instead of r
 - Use `<script setup lang="ts">` and the composition api only.
 - Rely on nuxt auto-imports. Import explicitly only from external packages (`gsap`, `lenis`).
 - Prefer nuxt ui components and nuxt modules over custom implementations or third-party libraries. If nuxt has a module for something, use the module.
-- Use only phosphor icons with the `i-ph-` prefix. They are bundled locally through `@iconify-json/ph`.
+- Use phosphor icons (`i-ph-`) for all ui icons. Use simple-icons (`i-simple-icons-`) only for brand and technology logos. Both are bundled locally through `@iconify-json/ph` and `@iconify-json/simple-icons`.
 - Use only the inter font.
 - The site is dark-only. Never add light-mode styles, color mode switches or `dark:` variants.
-- Use `NuxtImg` / `NuxtPicture` for images, never raw `<img>`.
+- Use `NuxtImg` / `NuxtPicture` for images, never raw `<img>`. Images are served as webp (set globally in `nuxt.config.ts`).
 - Fetch content with `queryCollection` inside `useAsyncData`.
 - Animations must use `useGsap(setup, scope)` so they are scoped and reverted on unmount.
 - No comments in code. No all-caps rendered text; use sentence case.

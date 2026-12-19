@@ -69,6 +69,10 @@ The current animation is a neutral placeholder fade. The real transition design,
 
 A single page can override the transition with `definePageMeta({ pageTransition: { ... } })`.
 
+## header indicator
+
+`AppHeader.vue` animates one absolutely positioned indicator behind the nav items. Its target is the hovered item, falling back to the active section. Tweens run through `context().add()` of the header's `useGsap` context, use `overwrite: true` so fast hovers never stack, and become instant under `prefers-reduced-motion`. The indicator snaps into place on resize and once web fonts load.
+
 ## guidelines
 
 - Animate `transform` and `opacity` (`x`, `y`, `scale`, `autoAlpha`), never layout properties.
