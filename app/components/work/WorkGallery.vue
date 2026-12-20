@@ -17,9 +17,10 @@ const slideImage = { sizes: 'sm:100vw lg:100vw xl:100vw', quality: workImageQual
 const $img = useImage()
 
 function imageUrls(src: string, { quality, ...options }: { quality: number, sizes: string }) {
-	const provider = imageProvider(src)
+	if (imageProvider(src)) return []
+
 	const modifiers = { quality }
-	const responsive = $img.getSizes(src, { ...options, provider, modifiers })
+	const responsive = $img.getSizes(src, { ...options, modifiers })
 	const srcsetUrls = responsive.srcset.split(', ').map(entry => entry.split(' ')[0] ?? '')
 
 	return [responsive.src, ...srcsetUrls]

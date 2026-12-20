@@ -91,7 +91,7 @@ provide(workGalleryKey, openGallery)
 						{{ work.year }}
 					</dd>
 				</div>
-				<div v-if="work.links.length">
+				<div v-if="work.links?.length">
 					<dt class="text-muted">
 						Links
 					</dt>
@@ -114,7 +114,7 @@ provide(workGalleryKey, openGallery)
 			</dl>
 
 			<ul
-				v-if="work.stack.length"
+				v-if="work.stack?.length"
 				data-reveal="item"
 				class="mt-6 flex flex-wrap gap-1.5"
 			>

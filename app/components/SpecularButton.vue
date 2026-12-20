@@ -123,7 +123,7 @@ const UNIFORMS = [
 	'uWindow',
 	'uThickness',
 	'uGlow',
-]
+] as const
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
@@ -285,8 +285,9 @@ onMounted(() => {
 	if (!button || !canvas || !gl) return
 	const program = link(gl)
 	if (!program) return
-	const uniforms: Record<string, WebGLUniformLocation | null> = {}
-	for (const name of UNIFORMS) uniforms[name] = gl.getUniformLocation(program, name)
+	const uniforms = Object.fromEntries(
+		UNIFORMS.map(name => [name, gl.getUniformLocation(program, name)]),
+	) as Record<typeof UNIFORMS[number], WebGLUniformLocation | null>
 	const buffer = gl.createBuffer()
 	const vao = gl.createVertexArray()
 	gl.bindVertexArray(vao)
@@ -315,7 +316,7 @@ onMounted(() => {
 			probe.fillStyle = '#000000'
 			probe.fillStyle = value
 			probe.fillRect(0, 0, 1, 1)
-			const [r, g, b] = probe.getImageData(0, 0, 1, 1).data
+			const [r = 0, g = 0, b = 0] = probe.getImageData(0, 0, 1, 1).data
 			rgb = [r / 255, g / 255, b / 255]
 		}
 		colors.set(value, rgb)

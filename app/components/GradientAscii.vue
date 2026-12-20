@@ -55,7 +55,45 @@ type Settings = {
 	dpr?: number
 }
 
-type Program = { program: WebGLProgram, uniforms: Record<string, WebGLUniformLocation | null> }
+type UniformName
+	= | 'uAspect'
+		| 'uAtlas'
+		| 'uAtlasGrid'
+		| 'uAux'
+		| 'uCell'
+		| 'uClickEffect'
+		| 'uClicks'
+		| 'uCount'
+		| 'uDensity'
+		| 'uDepth'
+		| 'uDownscale'
+		| 'uField'
+		| 'uFlicker'
+		| 'uFlow'
+		| 'uFrame'
+		| 'uGlow'
+		| 'uGlyphTime'
+		| 'uGradient'
+		| 'uGrain'
+		| 'uHalo'
+		| 'uIntro'
+		| 'uLight'
+		| 'uOffset'
+		| 'uOpacity'
+		| 'uRadius'
+		| 'uRamp'
+		| 'uResolution'
+		| 'uScale'
+		| 'uSeed'
+		| 'uSeedValue'
+		| 'uShape'
+		| 'uSoftness'
+		| 'uSource'
+		| 'uStep'
+		| 'uTime'
+		| 'uTrail'
+
+type Program = { program: WebGLProgram, uniforms: Record<UniformName, WebGLUniformLocation | null> }
 
 type Target = {
 	textures: (WebGLTexture | null)[]
@@ -64,7 +102,7 @@ type Target = {
 	height: number
 }
 
-type Atlas = { texture: WebGLTexture | null, count: number, grid: number[] }
+type Atlas = { texture: WebGLTexture | null, count: number, grid: [number, number] }
 
 type Point = { x: number, y: number, age: number }
 
@@ -379,7 +417,7 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 
 const toLinear = (value: number) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
 
-const toLab = ([r, g, b]: number[]): number[] => {
+const toLab = ([r = 0, g = 0, b = 0]: number[]): number[] => {
 	const lr = toLinear(r)
 	const lg = toLinear(g)
 	const lb = toLinear(b)
@@ -411,7 +449,7 @@ const link = (gl: WebGL2RenderingContext, fragmentSource: string): Program | nul
 	gl.linkProgram(program)
 	gl.deleteShader(vertex)
 	gl.deleteShader(fragment)
-	return { program, uniforms: {} }
+	return { program, uniforms: {} as Program['uniforms'] }
 }
 
 const resolve = (gl: WebGL2RenderingContext, item: Program) => {
@@ -421,7 +459,7 @@ const resolve = (gl: WebGL2RenderingContext, item: Program) => {
 		const info = gl.getActiveUniform(item.program, i)
 		if (!info) continue
 		const name = info.name.replace(/\[0\]$/, '')
-		item.uniforms[name] = gl.getUniformLocation(item.program, name)
+		item.uniforms[name as UniformName] = gl.getUniformLocation(item.program, name)
 	}
 	return true
 }
@@ -522,7 +560,7 @@ const settings = computed<Settings>(() => {
 		MAX_COLORS,
 	)
 	return {
-		colors: palette.length > 1 ? palette : [palette[0], palette[0]],
+		colors: palette.length > 1 ? palette : [...palette, ...palette],
 		shape: SHAPES[props.shape] ?? 0,
 		characters: props.characters || DEFAULT_CHARACTERS,
 		cellSize: clamp(props.cellSize, 6, 64),
@@ -588,7 +626,7 @@ const setup = () => {
 			probe.fillStyle = '#000000'
 			probe.fillStyle = key
 			probe.fillRect(0, 0, 1, 1)
-			const [r, g, b] = probe.getImageData(0, 0, 1, 1).data
+			const [r = 0, g = 0, b = 0] = probe.getImageData(0, 0, 1, 1).data
 			rgb = [r / 255, g / 255, b / 255]
 		}
 		colorCache.set(key, rgb)
@@ -662,10 +700,10 @@ const setup = () => {
 		const cellH = s.cellSize * view.ratio
 		const cellW = cellH * (ATLAS_CELL_W / ATLAS_CELL_H)
 		gl.activeTexture(gl.TEXTURE0)
-		gl.bindTexture(gl.TEXTURE_2D, fieldTarget.textures[0])
+		gl.bindTexture(gl.TEXTURE_2D, fieldTarget.textures[0] ?? null)
 		gl.uniform1i(u.uField, 0)
 		gl.activeTexture(gl.TEXTURE1)
-		gl.bindTexture(gl.TEXTURE_2D, fieldTarget.textures[1])
+		gl.bindTexture(gl.TEXTURE_2D, fieldTarget.textures[1] ?? null)
 		gl.uniform1i(u.uAux, 1)
 		gl.activeTexture(gl.TEXTURE2)
 		gl.bindTexture(gl.TEXTURE_2D, atlas.texture)
@@ -733,11 +771,11 @@ const setup = () => {
 			gl.activeTexture(gl.TEXTURE0)
 			gl.uniform1i(blur.uniforms.uSource, 0)
 			gl.bindFramebuffer(gl.FRAMEBUFFER, haloB.framebuffer)
-			gl.bindTexture(gl.TEXTURE_2D, haloA.textures[0])
+			gl.bindTexture(gl.TEXTURE_2D, haloA.textures[0] ?? null)
 			gl.uniform2f(blur.uniforms.uStep, 1 / haloA.width, 0)
 			gl.drawArrays(gl.TRIANGLES, 0, 3)
 			gl.bindFramebuffer(gl.FRAMEBUFFER, haloA.framebuffer)
-			gl.bindTexture(gl.TEXTURE_2D, haloB.textures[0])
+			gl.bindTexture(gl.TEXTURE_2D, haloB.textures[0] ?? null)
 			gl.uniform2f(blur.uniforms.uStep, 0, 1 / haloA.height)
 			gl.drawArrays(gl.TRIANGLES, 0, 3)
 		}
@@ -748,7 +786,7 @@ const setup = () => {
 		bindGlyphs(composite, canvas.width, canvas.height)
 		const cu = composite.uniforms
 		gl.activeTexture(gl.TEXTURE3)
-		gl.bindTexture(gl.TEXTURE_2D, haloA.textures[0])
+		gl.bindTexture(gl.TEXTURE_2D, haloA.textures[0] ?? null)
 		gl.uniform1i(cu.uHalo, 3)
 		gl.uniform1f(cu.uGlow, glowing ? s.glow : 0)
 		gl.uniform1f(cu.uGradient, s.gradientOpacity)
@@ -777,7 +815,7 @@ const setup = () => {
 		trail.forEach((point) => {
 			point.age += dt
 		})
-		while (trail.length && trail[trail.length - 1].age > TRAIL_LIFE) trail.pop()
+		while ((trail.at(-1)?.age ?? 0) > TRAIL_LIFE) trail.pop()
 		for (let i = 0; i < MAX_TRAIL; i++) {
 			const point = trail[i]
 			if (!point) {
@@ -790,7 +828,7 @@ const setup = () => {
 		clicks.forEach((click) => {
 			click.age += dt
 		})
-		while (clicks.length && clicks[clicks.length - 1].age > CLICK_LIFE) clicks.pop()
+		while ((clicks.at(-1)?.age ?? 0) > CLICK_LIFE) clicks.pop()
 		for (let i = 0; i < MAX_CLICKS; i++) {
 			const click = clicks[i]
 			if (!click) {

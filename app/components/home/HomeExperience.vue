@@ -23,7 +23,7 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
 					:description="item.summary"
 				>
 					<ul
-						v-if="item.highlights.length"
+						v-if="item.highlights?.length"
 						class="mt-3 list-disc space-y-1.5 pl-4 leading-relaxed text-muted marker:text-dimmed"
 					>
 						<li
@@ -35,7 +35,7 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
 					</ul>
 
 					<ul
-						v-if="item.platforms.length"
+						v-if="item.platforms?.length"
 						class="mt-6 space-y-4 border-l border-default pl-4"
 					>
 						<li

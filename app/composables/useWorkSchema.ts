@@ -27,9 +27,9 @@ export function useWorkSchema(work: WorksCollectionItem) {
 			'url': workUrl,
 			'genre': work.category,
 			'dateCreated': work.year ? String(work.year) : undefined,
-			'keywords': work.stack.join(', '),
+			'keywords': work.stack?.join(', '),
 			'image': image ? absoluteUrl(image) : undefined,
-			'sameAs': work.links.map(link => link.to).filter(to => to.startsWith('https://')),
+			'sameAs': (work.links ?? []).map(link => link.to).filter(to => to.startsWith('https://')),
 			'author': { '@id': absoluteUrl('/#identity') },
 		},
 	])
