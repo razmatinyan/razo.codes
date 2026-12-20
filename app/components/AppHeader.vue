@@ -4,6 +4,10 @@ const activeSection = useActiveSection(sectionIds)
 const scrollToSection = useSectionScroll()
 const { gsap } = useGsap()
 const { data: profile } = await useProfile()
+const route = useRoute()
+const lenis = useLenis()
+
+const logo = '/logo.svg'
 
 const bookingUrl = computed(() => profile.value?.booking || undefined)
 
@@ -62,6 +66,12 @@ watch(highlightedSection, () => {
 	context()?.add(() => moveIndicator())
 })
 
+function onLogoClick(event: MouseEvent) {
+	if (route.path !== '/') return
+	event.preventDefault()
+	lenis.value?.scrollTo(0)
+}
+
 useReveal(useTemplateRef('header'))
 
 onMounted(() => window.addEventListener('resize', snapIndicator, { passive: true }))
@@ -71,8 +81,26 @@ onBeforeUnmount(() => window.removeEventListener('resize', snapIndicator))
 <template>
 	<header
 		ref="header"
-		class="pointer-events-none fixed inset-x-0 top-4 z-50 hidden justify-center sm:flex px-4"
+		class="pointer-events-none fixed inset-x-0 top-4 z-50 hidden justify-center gap-1 px-4 sm:flex"
 	>
+		<NuxtLink
+			to="/"
+			aria-label="Home"
+			data-reveal="item"
+			class="pointer-events-auto flex items-center rounded-lg border border-default bg-default/80 p-1 backdrop-blur-md"
+			@click="onLogoClick"
+		>
+			<span class="flex items-center rounded-md px-2 py-1.5 transition-colors hover:bg-elevated">
+				<NuxtImg
+					:src="logo"
+					:provider="imageProvider(logo)"
+					alt=""
+					width="30"
+					height="24"
+					class="h-6 w-auto"
+				/>
+			</span>
+		</NuxtLink>
 		<nav
 			aria-label="Main"
 			data-reveal="item"
