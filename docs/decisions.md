@@ -100,3 +100,38 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-20 | experience, venture and project logo tiles reveal like the intro photo, just before their entry's text | owner request |
 | 2026-12-20 | header pill reveals on load like every other item: rises 32px from below, fades in and un-blurs (1s, `power3.out`); plays once, not on page changes | owner request |
 | 2026-12-20 | reveals limited to the header, the intro (photo and text) and the work section (label and cards); services, experience, ventures, projects and work pages are static; `blocks` mode removed | owner request |
+| 2026-12-20 | work page body uses `## Problem`, `## Decisions`, `## Results` sections; results are optional | owner choice |
+| 2026-12-20 | work page images are 3:2, placed inline in markdown with `::work-image{src alt}`; cover stays the top image | images sit next to the text they illustrate |
+| 2026-12-20 | home work cards stay 4:3 for now; the owner will show how images get wrapped into cards | owner request |
+| 2026-12-20 | clicking a work image opens a fullscreen `UModal` with a `UCarousel`: arrows, keys, swipe, counter and thumbnails; cover first, then inline images | owner choice; nuxt ui components instead of a lightbox library |
+| 2026-12-20 | every work page ends with a full-width cta "Your next product starts with me" over a vue bits `GradientAscii` background (violet `#4c1d95`, `#7c3aed`, `#a78bfa`, `#ede9fe`, `horizon` shape, inter glyphs) | owner request |
+| 2026-12-20 | cta button is the vue bits `SpecularButton` labelled "Book a free call": opens `profile.booking`, or the contact section when it is empty; it renders an `<a>` when given `to` | matches the header cta |
+| 2026-12-20 | vue bits components adapted to the repo: no `className`/`style` props, inter instead of geist mono, eslint formatting | repo rules |
+| 2026-12-20 | gallery slides show images uncropped at their own ratio; cover and inline images stay cropped to 3:2 | owner's first images are 16:9 and that is fine |
+| 2026-12-20 | gallery image urls are prerendered with `prerenderRoutes`, since the modal is not in the static html | otherwise the slider images 404 on the static host |
+| 2026-12-20 | work pages read like a blog: text and image groups alternate; image groups break out to the wide container with a different card pattern per section | owner request |
+| 2026-12-20 | images sit inset and uncropped in dark cards (half 4:3, wide 7:3), replacing the 3:2 crop; the home work card uses the same inset style | owner-provided reference |
+| 2026-12-20 | the cover is the home card image only; work pages no longer show it above the text | avoids showing the first image twice |
+| 2026-12-20 | work images are named with their order and content (`01-home.jpg`) in `public/images/work/<slug>/` | no spaces in urls; readable order |
+| 2026-12-20 | Zeel AI Studio work: first person case study, title "Zeel AI Studio", 13 images in the owner's order, cover `01-home.jpg` until a dedicated card image exists | owner request |
+| 2026-12-20 | the product is called "Zeel AI Studio" everywhere (work page and experience), not "Zeel Project AI Studio" | owner request |
+| 2026-12-20 | inset images are bigger: 5% padding inside the card (was 7% and 11%) | owner request |
+| 2026-12-20 | slider shows a single 1920px webp per image and has no divider lines; image cards and thumbnails use the pointer cursor | owner request; a lone `sizes="100vw"` produced 1px images |
+| 2026-12-20 | the work page cta is as wide as the wide container (bordered, rounded), not the full screen width | owner clarification |
+| 2026-12-20 | slider has no thumbnails; the image fills the window from top to bottom and the counter and close button float over it | owner request |
+| 2026-12-20 | `## Problem` is optional on work pages; Zeel AI Studio has none, its constraints open the first decision instead | owner request |
+| 2026-12-20 | work pages have no back link | owner request |
+| 2026-12-20 | header: a logo pill styled like the nav sits before it and links home; on the home page it scrolls to the top | owner request |
+| 2026-12-20 | images in cards and the slider are rounded with the ui radius; they are centered with absolute positioning so the radius sits on the visible image | owner request |
+| 2026-12-20 | Zeel AI Studio stack adds Three.js, GSAP, API and AI search by image and text | owner request |
+| 2026-12-20 | prompt and notes files (`component-prompt.md`, `button-prompt.md`, `zeel-texts.md`) deleted | owner request |
+| 2026-12-20 | work images (cards, home card, slider) are served as webp at quality 90 (`workImageQuality`) instead of the default 80; screenshots stay uncropped | owner request: sharper text in downscaled screenshots |
+| 2026-12-20 | work cover is a designed 3:2 image (at least 2016px wide) shown above the work title at full container width, not inset; Zeel uses `zeel-cover.jpg` | owner request |
+| 2026-12-20 | temporary: nuxt image default provider set to `none` in `nuxt.config.ts`, so every image is served as the original file (no webp, no resizing) while the owner compares quality; remove `provider: 'none'` to restore webp | owner request |
+| 2026-12-20 | home work cards are 3:2 and filled edge to edge with the cover (replaces 4:3 and the inset style) | owner request |
+| 2026-12-20 | images stay unconverted (`provider: 'none'`) for now; the owner prefers the original files over webp | owner request |
+| 2026-12-20 | work screenshots are 2880x1800 png masters taken at 1440x900 with device pixel ratio 2; the site converts them to webp at quality 90 again (`provider: 'none'` removed) | owner provides pngs, the site does the conversion; sharp text in cards |
+| 2026-12-20 | slider images are responsive (`sm:100vw lg:100vw xl:100vw`, up to 2560px) instead of a fixed 1920px | phones get small files, retina desktops get sharp slides |
+| 2026-12-20 | `sizes` start with a numeric breakpoint (`320:90vw`), since a breakpoint-less first value becomes a 1px variant and nuxt image has no `xs` screen | correct srcset on phones |
+| 2026-12-20 | work png masters stay in `public/`; `public/.assetsignore` keeps them out of the cloudflare upload (except `og.png` and `cover.png`), saving about 45mb per deploy | the build needs them; moving them with nuxt image `dir` would still copy them into the output |
+| 2026-12-20 | each work folder uses fixed names `cover.png` and `og.png`; Zeel's cover renamed from `zeel-cover.png`, og image set to `og.png` | one ignore rule for every work; schema and og tags link to them directly |

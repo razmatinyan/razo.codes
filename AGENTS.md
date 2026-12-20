@@ -47,7 +47,7 @@ app/
   assets/css/main.css      tailwind, nuxt ui, lenis css, theme tokens
   components/
     AppSmoothScroll.vue    lenis root instance synced to the gsap ticker
-    AppHeader.vue          sticky pill nav scrolling to home sections
+    AppHeader.vue          logo pill linking home, then the sticky pill nav scrolling to home sections
     AppScrollbar.vue       custom scrollbar thumb synced with lenis
     LoadingSpinner.vue     svg spinner used in buttons
     contact/ContactForm.vue  contact form posting to /api/contact
@@ -55,6 +55,12 @@ app/
     PageSection.vue        shared section layout and active-section tracking; runs reveals
     home/                  one component per home page section
     work/WorkCard.vue      selected work card
+    work/WorkGallery.vue   full-window image slider (modal + carousel + thumbnails)
+    work/WorkCta.vue       full-width call to action at the end of work pages
+    content/WorkImages.vue `::work-images` wide image grid for work pages
+    content/WorkImage.vue  `:work-image` inset image card, opens the gallery
+    GradientAscii.vue      webgl ascii gradient background (vue bits)
+    SpecularButton.vue     webgl glass button with a lit edge (vue bits)
   composables/
     useGsap.ts             gsap access, scoped context lifecycle, lazy plugins
     useReveal.ts           data-reveal scroll reveals (split lines, staggered items)
@@ -67,6 +73,7 @@ app/
     index.vue
     work/[slug].vue
   plugins/gsap.client.ts   registers scrolltrigger, provides $gsap
+app/utils/workGallery.ts   collects work page images for the gallery
 shared/utils/github.ts     github graphql fetch, shared by app and worker
 shared/utils/contact.ts    contact message validation, shared by app and worker
 worker/index.ts            cloudflare worker routing /api/* requests
@@ -75,7 +82,8 @@ worker/contact.ts          /api/contact (turnstile check, resend email)
 server/dev/contact.ts      dev-only /api/contact running worker/contact.ts without turnstile
 content/                   markdown and data files for nuxt content
 content.config.ts          collection definitions and schemas
-public/                    static assets (favicons, logo, og image)
+public/                    static assets (favicons, logo, og image, work images)
+public/.assetsignore       keeps work png masters out of the cloudflare upload
 docs/                      project documentation for humans and agents
 docs/llms/                 local, gitignored llms.txt references for nuxt and nuxt ui
 ```
