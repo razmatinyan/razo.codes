@@ -146,3 +146,4 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-20 | "Web design" added to the stack of Forrrow Agency and Zeel AI Studio | owner request |
 | 2026-12-20 | Forrrow Agency page is written in third person naming Razmik Matinyan and Ruzan Darbinyan, not first person | owner request |
 | 2026-12-20 | slider is infinite (`loop` on `UCarousel`): prev and next work on the first and last image | owner request |
+| 2026-12-20 | below `sm`: header shows the logo pill at the left and a burger pill at the right; the burger opens a `UDropdownMenu` with the nav sections (active one highlighted) and "Book a free call" | owner request; replaces the hidden mobile header |

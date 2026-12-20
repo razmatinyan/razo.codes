@@ -11,6 +11,25 @@ const logo = '/logo.svg'
 
 const bookingUrl = computed(() => profile.value?.booking || undefined)
 
+const isMenuOpen = ref(false)
+
+const menuItems = computed(() => [
+	sectionNavigation.map(item => ({
+		label: item.label,
+		active: activeSection.value === item.id,
+		onSelect: () => scrollToSection(item.id),
+	})),
+	[{
+		label: 'Book a free call',
+		color: 'primary' as const,
+		to: bookingUrl.value,
+		target: bookingUrl.value ? '_blank' : undefined,
+		onSelect: () => {
+			if (!bookingUrl.value) scrollToSection('contact')
+		},
+	}],
+])
+
 const itemsRef = useTemplateRef<HTMLElement>('items')
 const indicatorRef = useTemplateRef<HTMLElement>('indicator')
 const hoveredSection = ref('')
@@ -81,7 +100,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', snapIndicator))
 <template>
 	<header
 		ref="header"
-		class="pointer-events-none fixed inset-x-0 top-4 z-50 hidden justify-center gap-1 px-4 sm:flex"
+		class="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-between gap-1 px-4 sm:justify-center"
 	>
 		<NuxtLink
 			to="/"
@@ -101,10 +120,30 @@ onBeforeUnmount(() => window.removeEventListener('resize', snapIndicator))
 				/>
 			</span>
 		</NuxtLink>
+		<div
+			data-reveal="item"
+			class="pointer-events-auto flex items-center rounded-lg border border-default bg-default/80 p-1 backdrop-blur-md sm:hidden"
+		>
+			<UDropdownMenu
+				v-model:open="isMenuOpen"
+				:items="menuItems"
+				size="xl"
+				:content="{ align: 'end', sideOffset: 16 }"
+				:ui="{ content: 'min-w-56', item: 'px-3 py-2.5' }"
+			>
+				<UButton
+					:icon="isMenuOpen ? 'i-ph-x' : 'i-ph-list'"
+					color="neutral"
+					variant="ghost"
+					aria-label="Open menu"
+					class="px-2 py-1.5"
+				/>
+			</UDropdownMenu>
+		</div>
 		<nav
 			aria-label="Main"
 			data-reveal="item"
-			class="pointer-events-auto flex items-center gap-1 rounded-lg border border-default bg-default/80 p-1 backdrop-blur-md"
+			class="pointer-events-auto hidden items-center gap-1 rounded-lg border border-default bg-default/80 p-1 backdrop-blur-md sm:flex"
 		>
 			<div
 				ref="items"
