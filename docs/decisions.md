@@ -139,3 +139,6 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-20 | cover flight only from card to work page; every other navigation, including back, keeps the fade | the reverse flight needs scroll restoration and is fragile |
 | 2026-12-20 | work page header reveals: title and description as lines, details row and stack as items; content comes in with the page fade | owner choice |
 | 2026-12-20 | the first paragraph of the work content also reveals as lines; the attribute is added to the markdown body in code, not written in content files | owner request; content files stay plain markdown |
+| 2026-12-20 | the cta also ends the home page, after the contact section; renamed `WorkCta` to `AppCta` (`app/components/AppCta.vue`) since both pages share it | owner request |
+| 2026-12-20 | cta title on two lines ("Your next product" / "starts with me"), `tracking-tight`, 56px (`gap-14`) between title and button | owner request |
+| 2026-12-20 | cta title size `text-4xl` on phones, `sm:text-6xl` above (was `text-3xl` / `sm:text-5xl`) | owner request |

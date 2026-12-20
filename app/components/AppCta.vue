@@ -23,9 +23,10 @@ function onClick() {
 					shape="horizon"
 				/>
 			</div>
-			<div class="flex min-h-[32rem] flex-col items-center justify-center gap-10 px-6 py-24 text-center">
-				<h2 class="text-3xl font-semibold text-balance text-highlighted sm:text-5xl">
-					Your next product starts with me
+			<div class="flex min-h-[32rem] flex-col items-center justify-center gap-14 px-6 py-24 text-center">
+				<h2 class="text-4xl font-semibold tracking-tight text-highlighted sm:text-6xl">
+					<span class="block">Your next product</span>
+					<span class="block">starts with me</span>
 				</h2>
 				<SpecularButton
 					size="lg"

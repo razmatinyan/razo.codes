@@ -26,5 +26,6 @@ useSchemaOrg([
 		<HomeStack />
 		<HomeGithub />
 		<HomeContact />
+		<AppCta />
 	</main>
 </template>

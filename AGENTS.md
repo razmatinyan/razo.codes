@@ -52,11 +52,11 @@ app/
     LoadingSpinner.vue     svg spinner used in buttons
     contact/ContactForm.vue  contact form posting to /api/contact
     AppFooter.vue          line with contact buttons in the middle
+    AppCta.vue             full-width call to action ending the home and work pages
     PageSection.vue        shared section layout and active-section tracking; runs reveals
     home/                  one component per home page section
     work/WorkCard.vue      selected work card
     work/WorkGallery.vue   full-window image slider (modal + carousel + thumbnails)
-    work/WorkCta.vue       full-width call to action at the end of work pages
     content/WorkImages.vue `::work-images` wide image grid for work pages
     content/WorkImage.vue  `:work-image` inset image card, opens the gallery
     GradientAscii.vue      webgl ascii gradient background (vue bits)

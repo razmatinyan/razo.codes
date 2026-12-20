@@ -59,7 +59,7 @@ Take screenshots in chrome devtools: device toolbar (`Ctrl+Shift+M`), responsive
 
 The slider only renders after a click, so its images are not in the prerendered html. `WorkGallery` registers their `/_ipx/` urls with `prerenderRoutes` at build time, so the webp files exist on the static host. Keep the slide image options in its `slideImage` object, which feeds both the `NuxtImg` and the prerendered urls.
 
-Every work page ends with a call to action (`WorkCta`) as wide as the wide container: "Your next product starts with me" over a violet `GradientAscii` background, with a "Book a free call" `SpecularButton` that opens `profile.booking`, or the contact section when it is empty.
+Every work page, and the home page after the contact section, ends with a call to action (`AppCta`) as wide as the wide container: "Your next product / starts with me" on two lines with tight tracking over a violet `GradientAscii` background, with a "Book a free call" `SpecularButton` that opens `profile.booking`, or the contact section when it is empty.
 
 `content/works/example.md` is a placeholder. Planned works: Zeel AI Studio, Forrrow website, Sygen, Nuxt email module.
 

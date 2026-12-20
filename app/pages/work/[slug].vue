@@ -135,7 +135,7 @@ provide(workGalleryKey, openGallery)
 			<ContentRenderer :value="revealedWork ?? work" />
 		</PageSection>
 
-		<WorkCta class="mt-12" />
+		<AppCta class="mt-12" />
 
 		<WorkGallery
 			v-model:open="isGalleryOpen"
