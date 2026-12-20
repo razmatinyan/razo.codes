@@ -87,6 +87,7 @@ onBeforeUnmount(unlockPage)
 				:items="images"
 				:start-index="index"
 				arrows
+				loop
 				:prev="{ color: 'neutral', variant: 'outline', size: 'lg' }"
 				:next="{ color: 'neutral', variant: 'outline', size: 'lg' }"
 				class="h-full"
