@@ -142,3 +142,7 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-20 | the cta also ends the home page, after the contact section; renamed `WorkCta` to `AppCta` (`app/components/AppCta.vue`) since both pages share it | owner request |
 | 2026-12-20 | cta title on two lines ("Your next product" / "starts with me"), `tracking-tight`, 56px (`gap-14`) between title and button | owner request |
 | 2026-12-20 | cta title size `text-4xl` on phones, `sm:text-6xl` above (was `text-3xl` / `sm:text-5xl`) | owner request |
+| 2026-12-20 | work "Forrrow website" replaced by "Forrrow Agency" (`content/works/forrrow-agency.md`, `/work/forrrow-agency`): category Agency, names both founders, links to the workers.dev preview for now, body written from the agency facts with no invented tech and no results section | owner request |
+| 2026-12-20 | "Web design" added to the stack of Forrrow Agency and Zeel AI Studio | owner request |
+| 2026-12-20 | Forrrow Agency page is written in third person naming Razmik Matinyan and Ruzan Darbinyan, not first person | owner request |
+| 2026-12-20 | slider is infinite (`loop` on `UCarousel`): prev and next work on the first and last image | owner request |

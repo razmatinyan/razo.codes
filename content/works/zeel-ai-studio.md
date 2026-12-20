@@ -21,6 +21,7 @@ stack:
   - DigitalOcean Spaces
   - Stripe
   - YooKassa
+  - Web design
 links:
   - label: Website
     to: https://ai.zeelproject.com
