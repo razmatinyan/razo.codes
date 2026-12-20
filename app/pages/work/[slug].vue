@@ -20,6 +20,8 @@ useSeoMeta({
 
 useWorkSchema(work.value)
 
+const revealedWork = computed(() => work.value && { ...work.value, body: revealFirstParagraph(work.value.body) })
+
 const galleryImages = computed(() => work.value ? collectWorkImages(work.value.body) : [])
 const isGalleryOpen = ref(false)
 const galleryIndex = ref(0)
@@ -50,19 +52,29 @@ provide(workGalleryKey, openGallery)
 				sizes="sm:100vw lg:1008px"
 				:quality="workImageQuality"
 				preload
+				data-cover-flight
 				class="aspect-3/2 w-full rounded-xl object-cover"
 			/>
 		</PageSection>
 
 		<PageSection>
-			<h1 class="text-2xl font-semibold text-highlighted">
+			<h1
+				data-reveal="lines"
+				class="text-2xl font-semibold text-highlighted"
+			>
 				{{ work.title }}
 			</h1>
-			<p class="mt-2 text-muted">
+			<p
+				data-reveal="lines"
+				class="mt-2 text-muted"
+			>
 				{{ work.description }}
 			</p>
 
-			<dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4 text-base">
+			<dl
+				data-reveal="item"
+				class="mt-8 flex flex-wrap gap-x-10 gap-y-4 text-base"
+			>
 				<div v-if="work.category">
 					<dt class="text-muted">
 						Type
@@ -103,6 +115,7 @@ provide(workGalleryKey, openGallery)
 
 			<ul
 				v-if="work.stack.length"
+				data-reveal="item"
 				class="mt-6 flex flex-wrap gap-1.5"
 			>
 				<li
@@ -119,7 +132,7 @@ provide(workGalleryKey, openGallery)
 		</PageSection>
 
 		<PageSection>
-			<ContentRenderer :value="work" />
+			<ContentRenderer :value="revealedWork ?? work" />
 		</PageSection>
 
 		<WorkCta class="mt-12" />

@@ -74,6 +74,8 @@ app/
     work/[slug].vue
   plugins/gsap.client.ts   registers scrolltrigger, provides $gsap
 app/utils/workGallery.ts   collects work page images for the gallery
+app/utils/workBody.ts      marks the first content paragraph of a work page for reveal
+app/utils/coverFlight.ts   flies the work card cover to the work page cover during the page transition
 shared/utils/github.ts     github graphql fetch, shared by app and worker
 shared/utils/contact.ts    contact message validation, shared by app and worker
 worker/index.ts            cloudflare worker routing /api/* requests

@@ -1,19 +1,30 @@
 <script setup lang="ts">
-defineProps<{
+const { path } = defineProps<{
 	title: string
 	description?: string
 	path: string
 	category?: string
 	cover?: string
 }>()
+
+const frame = useTemplateRef('frame')
+
+function onCardClick(event: MouseEvent) {
+	if (!isPlainClick(event)) return
+	queueCoverFlight(frame.value?.querySelector('img'), path)
+}
 </script>
 
 <template>
 	<NuxtLink
 		:to="path"
 		class="group block"
+		@click="onCardClick"
 	>
-		<div class="flex aspect-3/2 items-center justify-center overflow-hidden rounded-xl border border-default bg-elevated/50 transition-colors group-hover:bg-elevated">
+		<div
+			ref="frame"
+			class="flex aspect-3/2 items-center justify-center overflow-hidden rounded-xl border border-default bg-elevated/50 transition-colors group-hover:bg-elevated"
+		>
 			<NuxtImg
 				v-if="cover"
 				:src="cover"
