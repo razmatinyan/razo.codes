@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { data: stack } = await useAsyncData('stack', () => queryCollection('stack').first())
+const { data: stack } = await useStack()
 </script>
 
 <template>

@@ -2,7 +2,7 @@
 const pageTransition = usePageTransition()
 
 const { data: profile } = await useProfile()
-const { data: stack } = await useAsyncData('stack', () => queryCollection('stack').first())
+const { data: stack } = await useStack()
 
 useIdentitySchema(profile, stack)
 
