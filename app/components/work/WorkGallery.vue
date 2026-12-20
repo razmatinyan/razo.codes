@@ -93,10 +93,10 @@ onBeforeUnmount(unlockPage)
 				class="h-full"
 				:ui="{
 					viewport: 'h-full',
-					container: 'h-full',
-					item: 'h-full px-4 sm:px-20',
-					prev: 'start-4 hidden sm:inline-flex sm:start-6',
-					next: 'end-4 hidden sm:inline-flex sm:end-6',
+					container: 'ms-0 h-full touch-pan-y touch-pinch-zoom',
+					item: 'h-full ps-4 pe-4 sm:ps-20 sm:pe-20',
+					prev: 'start-4 bg-default/80 sm:start-6',
+					next: 'end-4 bg-default/80 sm:end-6',
 				}"
 				@select="onSelect"
 			>
@@ -106,7 +106,8 @@ onBeforeUnmount(unlockPage)
 						:alt="item.alt"
 						:provider="imageProvider(item.src)"
 						v-bind="slideImage"
-						class="absolute inset-0 m-auto h-auto max-h-full w-auto max-w-full rounded-md"
+						class="absolute inset-0 m-auto h-auto max-h-full w-auto max-w-full rounded-md select-none"
+						draggable="false"
 					/>
 				</div>
 			</UCarousel>
