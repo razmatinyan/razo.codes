@@ -13,15 +13,16 @@ defineProps<{
 		:to="path"
 		class="group block"
 	>
-		<div class="flex aspect-4/3 items-center justify-center overflow-hidden rounded-xl border border-default bg-elevated/50 transition-colors group-hover:bg-elevated">
+		<div class="flex aspect-3/2 items-center justify-center overflow-hidden rounded-xl border border-default bg-elevated/50 transition-colors group-hover:bg-elevated">
 			<NuxtImg
 				v-if="cover"
 				:src="cover"
 				:provider="imageProvider(cover)"
 				:alt="title"
-				width="960"
-				height="720"
-				sizes="100vw sm:50vw lg:480px"
+				width="496"
+				height="331"
+				sizes="320:100vw sm:50vw lg:496px"
+				:quality="workImageQuality"
 				loading="lazy"
 				class="size-full object-cover"
 			/>

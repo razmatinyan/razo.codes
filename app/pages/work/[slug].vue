@@ -19,6 +19,17 @@ useSeoMeta({
 })
 
 useWorkSchema(work.value)
+
+const galleryImages = computed(() => work.value ? collectWorkImages(work.value.body) : [])
+const isGalleryOpen = ref(false)
+const galleryIndex = ref(0)
+
+function openGallery(src: string) {
+	galleryIndex.value = Math.max(0, galleryImages.value.findIndex(image => image.src === src))
+	isGalleryOpen.value = true
+}
+
+provide(workGalleryKey, openGallery)
 </script>
 
 <template>
@@ -26,19 +37,25 @@ useWorkSchema(work.value)
 		v-if="work"
 		class="space-y-12 pt-28"
 	>
-		<PageSection>
-			<NuxtLink
-				to="/#work"
-				class="inline-flex items-center gap-1.5 text-base text-muted transition-colors hover:text-highlighted"
-			>
-				<UIcon
-					name="i-ph-arrow-left"
-					class="size-4"
-				/>
-				Back
-			</NuxtLink>
+		<PageSection
+			v-if="work.cover"
+			wide
+		>
+			<NuxtImg
+				:src="work.cover"
+				:alt="work.title"
+				:provider="imageProvider(work.cover)"
+				width="1008"
+				height="672"
+				sizes="sm:100vw lg:1008px"
+				:quality="workImageQuality"
+				preload
+				class="aspect-3/2 w-full rounded-xl object-cover"
+			/>
+		</PageSection>
 
-			<h1 class="mt-8 text-2xl font-semibold text-highlighted">
+		<PageSection>
+			<h1 class="text-2xl font-semibold text-highlighted">
 				{{ work.title }}
 			</h1>
 			<p class="mt-2 text-muted">
@@ -101,23 +118,17 @@ useWorkSchema(work.value)
 			</ul>
 		</PageSection>
 
-		<PageSection
-			v-if="work.cover"
-			wide
-		>
-			<NuxtImg
-				:src="work.cover"
-				:alt="work.title"
-				width="1920"
-				height="1440"
-				sizes="100vw lg:976px"
-				preload
-				class="w-full rounded-xl border border-default"
-			/>
-		</PageSection>
-
 		<PageSection>
 			<ContentRenderer :value="work" />
 		</PageSection>
+
+		<WorkCta class="mt-12" />
+
+		<WorkGallery
+			v-model:open="isGalleryOpen"
+			v-model:index="galleryIndex"
+			:images="galleryImages"
+			:title="work.title"
+		/>
 	</main>
 </template>
