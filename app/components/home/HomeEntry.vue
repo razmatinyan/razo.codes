@@ -47,10 +47,6 @@ defineProps<{
 						class="inline-flex items-center gap-1 transition-colors hover:text-primary"
 					>
 						{{ title }}
-						<UIcon
-							name="i-ph-arrow-up-right"
-							class="size-3.5"
-						/>
 					</NuxtLink>
 					<template v-else>
 						{{ title }}
@@ -89,10 +85,6 @@ defineProps<{
 					class="inline-flex items-center gap-1 text-sm text-muted transition-colors hover:text-highlighted"
 				>
 					{{ link.label }}
-					<UIcon
-						name="i-ph-arrow-up-right"
-						class="size-3"
-					/>
 				</NuxtLink>
 			</li>
 		</ul>

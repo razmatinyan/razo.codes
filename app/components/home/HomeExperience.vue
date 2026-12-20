@@ -50,10 +50,6 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
 									class="inline-flex items-center gap-1 font-medium text-highlighted transition-colors hover:text-primary"
 								>
 									{{ platform.name }}
-									<UIcon
-										name="i-ph-arrow-up-right"
-										class="size-3.5"
-									/>
 								</NuxtLink>
 								<span
 									v-else
