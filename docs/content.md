@@ -61,7 +61,7 @@ The slider loops: the arrows, keys and swipe wrap from the last image to the fir
 
 Every work page, and the home page after the contact section, ends with a call to action (`AppCta`) as wide as the wide container: "Your next product / starts with me" on two lines with tight tracking over a violet `GradientAscii` background, with a "Book a free call" `SpecularButton` that opens `profile.booking`, or the contact section when it is empty.
 
-`content/works/example.md` is a placeholder. Works: Zeel AI Studio, Forrrow Agency (`forrrow-agency.md`, written, with cover and 15 screenshots), Sygen, Nuxt email module. Forrrow Agency links to the workers.dev preview until the final domain is live, and is written in third person (an exception to the first-person rule above) and names both founders, Razmik Matinyan and Ruzan Darbinyan. Its stack includes "Web design", which Zeel AI Studio has too.
+`content/works/example.md` is a placeholder. Works: Zeel AI Studio, Forrrow Agency (`forrrow-agency.md`, written, with cover and 15 screenshots), Sygen (`sygen.md`, written, with cover and 11 screenshots), Nuxt email module. Forrrow Agency links to the workers.dev preview until the final domain is live, and is written in third person (an exception to the first-person rule above) and names both founders, Razmik Matinyan and Ruzan Darbinyan. Its stack includes "Web design", which Zeel AI Studio has too.
 
 The schema is provisional and will change once the owner provides real content.
 
