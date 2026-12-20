@@ -105,3 +105,7 @@ The native scrollbar is hidden on fine pointers and replaced by `AppScrollbar.vu
 - Animate `transform` and `opacity` (`x`, `y`, `scale`, `autoAlpha`), never layout properties.
 - Use `gsap.matchMedia()` for responsive and `prefers-reduced-motion` variants.
 - Never create animations in `setup` directly. The dom does not exist yet, and the code would also run during ssr.
+
+## webgl components
+
+`GradientAscii` and `SpecularButton` come from vue bits and run their own `requestAnimationFrame` loops with raw webgl2, outside gsap and lenis. Both pause when off screen (intersection observer) or when the tab is hidden, honour `prefers-reduced-motion`, and release their webgl resources on unmount. Their styles are unlayered css, so position them through a wrapper element instead of tailwind classes on the component.
