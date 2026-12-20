@@ -8,12 +8,12 @@ items:
     summary: I own three production platforms end to end on Zeel Project's DataLife Engine (PHP) core, from architecture and planning through timelines, budget, delivery and maintenance. Together they serve 4,000+ users, 1,300+ uploaded 3D scenes and 1,200+ published works.
     highlights:
       - Extended the legacy DataLife Engine codebase with single sign-on for existing Zeel accounts and shared access to 3D model, scene and texture data across all three platforms.
-      - Built a staff-only 3ds Max plugin that renders interiors and exteriors with AI through the Zeel Project AI Studio API I built, cutting render time from 8 hours to 5 minutes.
+      - Built a staff-only 3ds Max plugin that renders interiors and exteriors with AI through the Zeel AI Studio API I built, cutting render time from 8 hours to 5 minutes.
       - Run GitHub Actions CI/CD pipelines for production releases and review code from other Zeel Project developers.
       - Turn business needs into technical plans, features and delivery timelines with the company owner, designers and support staff.
       - Use Claude Code multi-agent workflows and custom skills for code review, feature development, documentation and ops automation, validating all AI-generated code before release.
     platforms:
-      - name: Zeel Project AI Studio
+      - name: Zeel AI Studio
         url: https://ai.zeelproject.com
         date: Launched Apr 2026
         description: AI interior-design image-generation platform connected to Zeel Project's 3D library, with 4,000+ users and 10,000+ generated images in its first two months.
