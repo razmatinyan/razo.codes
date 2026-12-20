@@ -14,6 +14,8 @@ The output goes to `.output/public`, which contains prerendered html for every r
 
 `wrangler.jsonc` serves `.output/public` as static assets, with `not_found_handling: "404-page"` so unknown routes get the generated `404.html`. `main` points to `worker/index.ts`, and `run_worker_first: ["/api/*"]` sends only api requests to it. Wrangler bundles the worker on deploy.
 
+`public/.assetsignore` is copied into `.output/public`, and wrangler skips the files it matches when uploading assets. It excludes the work screenshot masters (`images/work/*/*.png`) except `og.png` and `cover.png`. The masters are only needed at build time, where nuxt image turns them into the prerendered webp files under `/_ipx/`. Nuxt image's `dir` option would not help here: it adds that folder to the public assets, so the masters would still be copied into the output.
+
 ```bash
 pnpm deploy
 ```
