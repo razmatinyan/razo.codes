@@ -89,3 +89,14 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-19 | favicons from the new `logo.svg`: `favicon.ico` (16/32/48, transparent), `apple-touch-icon.png` and manifest icons (violet logo at 60% on `#09090b`), plus `site.webmanifest`; old `icon.svg` and `logo-color.svg` removed | owner request; ios and android need opaque raster icons |
 | 2026-12-19 | default social image is `public/og.jpg` (owner design, "Your next product starts with me"), replacing `og.png` | owner provided the new image |
 | 2026-12-20 | services add Web design, E-commerce and online stores, APIs and third-party integrations, Performance and SEO optimization (16 items, 8 per column) | owner request: equal columns |
+| 2026-12-20 | text reveals line by line: `SplitText` line masks, each line rising from the bottom and un-blurring, on home and work pages | owner request |
+| 2026-12-20 | reveals play once when they enter the viewport (top at 85%); the intro plays on load | owner choice |
+| 2026-12-20 | work cards rise 40px and un-blur, staggered 0.12s; card text moves with the card instead of splitting | owner choice |
+| 2026-12-20 | stack, GitHub and contact sections are not animated | owner request |
+| 2026-12-20 | `SplitText` registered globally in the gsap plugin instead of loaded lazily | every page uses it |
+| 2026-12-20 | line reveals drop the masks: lines rise, fade and un-blur, faster (0.6s, 0.04s apart) and overlapping; cards 0.8s, 0.08s apart | owner request |
+| 2026-12-20 | intro photo reveals with the intro text (rise, fade, un-blur) | owner request |
+| 2026-12-20 | reveals slowed to lines 0.9s, 0.06s apart; items and cards 1s, 0.1s apart; easing stays `power3.out` | owner: 0.6s felt too fast |
+| 2026-12-20 | experience, venture and project logo tiles reveal like the intro photo, just before their entry's text | owner request |
+| 2026-12-20 | header pill reveals on load like every other item: rises 32px from below, fades in and un-blurs (1s, `power3.out`); plays once, not on page changes | owner request |
+| 2026-12-20 | reveals limited to the header, the intro (photo and text) and the work section (label and cards); services, experience, ventures, projects and work pages are static; `blocks` mode removed | owner request |

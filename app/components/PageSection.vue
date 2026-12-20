@@ -1,14 +1,20 @@
 <script setup lang="ts">
-defineProps<{
+const { reveal = false } = defineProps<{
 	id?: string
 	label?: string
 	wide?: boolean
+	reveal?: boolean
 }>()
+
+const labelReveal = computed(() => reveal ? 'lines' : undefined)
+
+useReveal(useTemplateRef('root'))
 </script>
 
 <template>
 	<section
 		:id="id"
+		ref="root"
 		class="scroll-mt-24"
 	>
 		<div
@@ -21,6 +27,7 @@ defineProps<{
 			>
 				<h2
 					v-if="label"
+					:data-reveal="labelReveal"
 					class="text-muted"
 				>
 					{{ label }}
@@ -35,6 +42,7 @@ defineProps<{
 		>
 			<h2
 				v-if="label"
+				:data-reveal="labelReveal"
 				class="text-base text-muted md:text-right"
 			>
 				{{ label }}

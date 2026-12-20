@@ -52,11 +52,12 @@ app/
     LoadingSpinner.vue     svg spinner used in buttons
     contact/ContactForm.vue  contact form posting to /api/contact
     AppFooter.vue          line with contact buttons in the middle
-    PageSection.vue        shared section layout and active-section tracking
+    PageSection.vue        shared section layout and active-section tracking; runs reveals
     home/                  one component per home page section
     work/WorkCard.vue      selected work card
   composables/
     useGsap.ts             gsap access, scoped context lifecycle, lazy plugins
+    useReveal.ts           data-reveal scroll reveals (split lines, staggered items)
     useGithubContributions.ts  build-time github data, refreshed from the worker
     usePageTransition.ts   gsap-driven page transition hooks
     useIdentitySchema.ts   person json-ld from the profile

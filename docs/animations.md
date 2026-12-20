@@ -4,7 +4,8 @@
 
 | piece | file | role |
 | --- | --- | --- |
-| gsap plugin | `app/plugins/gsap.client.ts` | registers `ScrollTrigger`, disables lag smoothing, provides `$gsap` and `$ScrollTrigger` |
+| gsap plugin | `app/plugins/gsap.client.ts` | registers `ScrollTrigger` and `SplitText`, disables lag smoothing, provides `$gsap` and `$ScrollTrigger` |
+| reveals | `app/composables/useReveal.ts` | scroll reveals driven by `data-reveal` attributes, run by every `PageSection` |
 | `useGsap` | `app/composables/useGsap.ts` | gsap access plus a scoped `gsap.context` that is reverted on unmount; lazy plugin loading |
 | smooth scroll | `app/components/AppSmoothScroll.vue` | root lenis instance; `autoRaf: false`, driven by `gsap.ticker` |
 | page transitions | `app/composables/usePageTransition.ts` | js transition hooks for `NuxtPage`, animated with gsap |
@@ -56,6 +57,28 @@ const SplitText = await loadPlugin('SplitText')
 ```
 
 Every gsap plugin is free since gsap 3.13. Load rarely used plugins lazily with `loadPlugin` instead of registering them globally.
+
+## reveals
+
+Every `PageSection` calls `useReveal` on its root, and `AppHeader` calls it on the header. It finds elements marked with `data-reveal` and animates them once, the first time they reach 85% of the viewport height. Mark elements in the template; never write reveal tweens by hand.
+
+| attribute | effect |
+| --- | --- |
+| `data-reveal="lines"` | splits the element into lines with `SplitText` (no masks). Each line rises 60% of its height, fades in and un-blurs (`blur(8px)`), 0.9s, `power3.out`, 0.06s between lines, so lines overlap |
+| `data-reveal="item"` | the element itself rises 32px, fades in and un-blurs (`blur(12px)`), 1s, as one step of the line cascade; used for the header pill and the intro photo |
+| `data-reveal="stagger"` | direct children rise 32px from transparent and `blur(12px)`, 1s, 0.1s apart; used for the work cards |
+
+`lines` and `item` elements that enter together are batched with `ScrollTrigger.batch` and cascade across the whole batch in dom order, one 0.06s step per line or item. After a `lines` reveal completes, the split is reverted, so the original markup and line breaks come back.
+
+Only the header, the intro (photo and text) and the work section (label and cards) are revealed. Section labels are static by default; pass `reveal` to `PageSection` to reveal its label (only the work section does).
+
+Details:
+
+- Reveals start after `document.fonts.ready`, so lines are measured with Inter. `autoSplit` re-splits on resize and font loads until the reveal finishes.
+- `main.css` hides unrevealed elements (`visibility: hidden`) until the script adds `data-reveal-ready`. A `<noscript>` style in `nuxt.config.ts` keeps text visible without javascript.
+- Under `prefers-reduced-motion: reduce` nothing is hidden and no reveal runs.
+- `SplitText` restores the original markup with `innerHTML`, which drops vue event listeners on descendants. Put `data-reveal="lines"` on the element that owns the text, and never on a parent of an internal `NuxtLink`. Putting it on the link itself is fine, because the `<a>` element is kept. External links are not affected.
+- Do not put `data-reveal` inside flex or grid containers that need their children to stay separate items. Mark each child instead.
 
 ## page transitions
 

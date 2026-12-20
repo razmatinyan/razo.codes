@@ -48,13 +48,20 @@ const reachSegments = computed(() => {
 				height="48"
 				densities="x1 x2"
 				preload
+				data-reveal="item"
 				class="size-12 rounded-full object-cover"
 			/>
 			<div>
-				<h1 class="font-medium text-highlighted">
+				<h1
+					data-reveal="lines"
+					class="font-medium text-highlighted"
+				>
 					{{ profile.name }}
 				</h1>
-				<p class="text-muted">
+				<p
+					data-reveal="lines"
+					class="text-muted"
+				>
 					{{ profile.role }} · {{ profile.location }}
 				</p>
 			</div>
@@ -64,12 +71,14 @@ const reachSegments = computed(() => {
 			<p
 				v-for="(paragraph, index) in profile.bio"
 				:key="index"
+				data-reveal="lines"
 				:class="index === 0 ? 'font-medium text-highlighted' : 'text-muted'"
 			>
 				{{ paragraph }}
 			</p>
 			<p
 				v-if="workTypes.length"
+				data-reveal="lines"
 				class="text-muted"
 			>
 				Currently open to
@@ -84,7 +93,10 @@ const reachSegments = computed(() => {
 				</template>
 				work.
 			</p>
-			<p class="text-muted">
+			<p
+				data-reveal="lines"
+				class="text-muted"
+			>
 				<template
 					v-for="(segment, index) in reachSegments"
 					:key="index"

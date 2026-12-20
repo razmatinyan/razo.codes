@@ -12,8 +12,12 @@ const { data: works } = await useAsyncData('works', () =>
 		id="work"
 		label="Work"
 		wide
+		reveal
 	>
-		<div class="grid gap-x-4 gap-y-10 sm:grid-cols-2">
+		<div
+			data-reveal="stagger"
+			class="grid gap-x-4 gap-y-10 sm:grid-cols-2"
+		>
 			<WorkCard
 				v-for="work in works"
 				:key="work.path"

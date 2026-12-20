@@ -33,6 +33,9 @@ export default defineNuxtConfig({
 				{ rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
 				{ rel: 'manifest', href: '/site.webmanifest' },
 			],
+			noscript: [
+				{ innerHTML: '<style>[data-reveal], [data-reveal] > * { visibility: visible !important; }</style>' },
+			],
 		},
 	},
 

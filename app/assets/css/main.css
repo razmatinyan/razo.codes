@@ -29,3 +29,11 @@
 	color-scheme: dark;
 	--ui-radius: 0.25rem;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+	[data-reveal='lines']:not([data-reveal-ready]),
+	[data-reveal='item']:not([data-reveal-ready]),
+	[data-reveal='stagger']:not([data-reveal-ready]) > * {
+		visibility: hidden;
+	}
+}

@@ -62,14 +62,20 @@ watch(highlightedSection, () => {
 	context()?.add(() => moveIndicator())
 })
 
+useReveal(useTemplateRef('header'))
+
 onMounted(() => window.addEventListener('resize', snapIndicator, { passive: true }))
 onBeforeUnmount(() => window.removeEventListener('resize', snapIndicator))
 </script>
 
 <template>
-	<header class="pointer-events-none fixed inset-x-0 top-4 z-50 hidden justify-center sm:flex px-4">
+	<header
+		ref="header"
+		class="pointer-events-none fixed inset-x-0 top-4 z-50 hidden justify-center sm:flex px-4"
+	>
 		<nav
 			aria-label="Main"
+			data-reveal="item"
 			class="pointer-events-auto flex items-center gap-1 rounded-lg border border-default bg-default/80 p-1 backdrop-blur-md"
 		>
 			<div
