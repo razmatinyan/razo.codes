@@ -54,7 +54,7 @@ All icons come from `public/logo.svg` (the violet logo on a transparent backgrou
 | `icon-192.png`, `icon-512.png` | 192 and 512 | same as the apple icon; 512 is also the maskable icon (the logo stays inside the safe zone) |
 | `site.webmanifest` | | name, `#09090b` theme and background, the two icons, `display: browser` |
 
-The head links live in `app.head.link` in `nuxt.config.ts`. When the logo changes, regenerate every raster icon from the new svg with sharp, using the same sizes and layout.
+The head links live in `app.head.link` in `nuxt.config.ts` and carry a `?v=2` query. Bump it whenever the logo changes so crawlers and browsers treat the icons as new files. When the logo changes, regenerate every raster icon from the new svg with sharp, using the same sizes and layout.
 
 ## structured data
 

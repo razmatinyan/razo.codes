@@ -28,10 +28,10 @@ export default defineNuxtConfig({
 				{ name: 'color-scheme', content: 'dark' },
 			],
 			link: [
-				{ rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
-				{ rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' },
-				{ rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
-				{ rel: 'manifest', href: '/site.webmanifest' },
+				{ rel: 'icon', href: '/favicon.ico?v=2', sizes: '32x32' },
+				{ rel: 'icon', href: '/logo.svg?v=2', type: 'image/svg+xml' },
+				{ rel: 'apple-touch-icon', href: '/apple-touch-icon.png?v=2', sizes: '180x180' },
+				{ rel: 'manifest', href: '/site.webmanifest?v=2' },
 			],
 			noscript: [
 				{ innerHTML: '<style>[data-reveal], [data-reveal] > * { visibility: visible !important; }</style>' },

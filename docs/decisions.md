@@ -157,3 +157,4 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-21 | error page sizes: status code `text-8xl` / `sm:text-[11rem]` with `leading-none`, title `text-3xl` / `sm:text-5xl`, 112px (`mt-28`) above the button | owner asked for a bigger code and title and more space before the button; 80px was not enough |
 | 2026-12-21 | first home work card cover loads eagerly with `fetchpriority=high`, and Inter is preloaded (`fonts.families` `preload: true`) | pagespeed flagged the lcp image as lazy-loaded and the font as a late request in the critical chain |
 | 2026-12-21 | `nitro.preset` pinned to `static` | cloudflare's build environment made nitro auto-select `cloudflare-module`, which broke `wrangler deploy` and forced d1 |
+| 2026-12-21 | icon head links (`favicon.ico`, `logo.svg`, `apple-touch-icon.png`, `site.webmanifest`) get a `?v=2` query, bumped on every logo change | external sites and browsers kept showing the old logo from cache |
