@@ -15,6 +15,17 @@ export default defineNuxtConfig({
 		],
 	},
 
+	$production: {
+		scripts: {
+			registry: {
+				googleTagManager: {
+					id: 'GTM-TCK7S8JW',
+					trigger: 'onNuxtReady',
+				},
+			},
+		},
+	},
+
 	devtools: { enabled: true },
 
 	app: {
