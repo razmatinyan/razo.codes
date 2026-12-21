@@ -65,6 +65,7 @@ export default defineNuxtConfig({
 	compatibilityDate: '2026-12-18',
 
 	nitro: {
+		preset: 'static',
 		prerender: {
 			crawlLinks: true,
 			routes: ['/'],

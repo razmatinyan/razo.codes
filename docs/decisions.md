@@ -155,3 +155,4 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-21 | Nuxt email module work links: GitHub, Nuxt modules, npm, Demo | matches the projects section |
 | 2026-12-21 | global error page (`app/error.vue`) inside the default layout: a card styled like the cta (violet `GradientAscii`) with the status code, "Page not found" (404) or "Something went wrong" (other errors), one line and a "Back to home" button; it reveals on load | owner choice |
 | 2026-12-21 | error page sizes: status code `text-8xl` / `sm:text-[11rem]` with `leading-none`, title `text-3xl` / `sm:text-5xl`, 112px (`mt-28`) above the button | owner asked for a bigger code and title and more space before the button; 80px was not enough |
+| 2026-12-21 | `nitro.preset` pinned to `static` | cloudflare's build environment made nitro auto-select `cloudflare-module`, which broke `wrangler deploy` and forced d1 |

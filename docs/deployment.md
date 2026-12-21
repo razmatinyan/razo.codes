@@ -26,6 +26,8 @@ This runs `nuxt generate` followed by `wrangler deploy`. If the cloudflare git i
 - deploy command: `pnpm wrangler deploy`
 - node version: 22.5 or newer (needed for `node:sqlite`)
 
+The build command is required: without it `.output/public` does not exist when wrangler deploys. In cloudflare's build environment nitro would auto-select the `cloudflare-module` preset, which writes its own `.output/server/wrangler.json` and redirects wrangler to it, so `worker/index.ts` is not found. `nitro.preset: 'static'` in `nuxt.config.ts` prevents this.
+
 ## github contributions
 
 The github section (`HomeGithub.vue`) shows contributions from April 1 (of the current year, or the previous one before April) to today, from the full-year data the api returns. Squares have fixed sizes per breakpoint (6px, 8px from 480px, 14px from `lg`) so every square is identical and the grid always fits; the radius scales with them (3px on desktop). A custom dark tooltip shows the date and count on hover and is clamped inside the section. Below it, centered, is the total for the last year from the api (`contributions in the last year`), not just the visible range.

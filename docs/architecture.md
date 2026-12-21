@@ -4,7 +4,7 @@
 
 The site is fully static. `pnpm generate` prerenders every route into `.output/public`, and nitro crawls links starting from `/`, so every work page linked from the index is prerendered automatically. There are no nuxt server routes and no runtime database.
 
-The only runtime code is a small cloudflare worker (`worker/index.ts`) that serves `/api/github-contributions` and `/api/contact`. Every other request goes straight to the static assets. Nitro's cloudflare preset is not used, because it would force nuxt content onto a d1 database.
+The only runtime code is a small cloudflare worker (`worker/index.ts`) that serves `/api/github-contributions` and `/api/contact`. Every other request goes straight to the static assets. Nitro's cloudflare preset is not used, because it would force nuxt content onto a d1 database. `nitro.preset` is pinned to `static` in `nuxt.config.ts`, because nitro otherwise detects cloudflare's build environment and switches to `cloudflare-module` on its own.
 
 Nuxt content v3 stores parsed content in sqlite at build time, using node's built-in `node:sqlite` through `content.experimental.sqliteConnector: 'native'`, so no `better-sqlite3` native build is needed. On the client, content queries made during client-side navigation are served from the prerendered payloads.
 
