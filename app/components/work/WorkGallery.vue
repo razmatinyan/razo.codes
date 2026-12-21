@@ -19,7 +19,7 @@ const $img = useImage()
 function imageUrls(src: string, { quality, ...options }: { quality: number, sizes: string }) {
 	if (imageProvider(src)) return []
 
-	const modifiers = { quality }
+	const modifiers = { width: undefined, height: undefined, format: undefined, quality }
 	const responsive = $img.getSizes(src, { ...options, modifiers })
 	const srcsetUrls = responsive.srcset.split(', ').map(entry => entry.split(' ')[0] ?? '')
 
