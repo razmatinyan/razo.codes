@@ -76,7 +76,10 @@ function hideTooltip() {
 			class="relative flex justify-center"
 			@mouseleave="hideTooltip"
 		>
-			<div class="flex gap-0.5 lg:gap-0.75">
+			<div
+				aria-hidden="true"
+				class="flex gap-0.5 lg:gap-0.75"
+			>
 				<div
 					v-for="week in weeks"
 					:key="week[0]?.date"
@@ -88,14 +91,12 @@ function hideTooltip() {
 					>
 						<span
 							v-if="day.visible"
-							:aria-label="`${formatCount(day)} on ${formatDay(day)}`"
 							class="size-1.5 shrink-0 rounded-[1px] min-[480px]:size-2 min-[480px]:rounded-[2px] lg:size-3.5 lg:rounded-[3px]"
 							:class="levelClasses[day.level]"
 							@mouseenter="showTooltip(day, $event)"
 						/>
 						<span
 							v-else
-							aria-hidden="true"
 							class="size-1.5 shrink-0 min-[480px]:size-2 lg:size-3.5"
 						/>
 					</template>
