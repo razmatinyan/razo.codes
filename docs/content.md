@@ -63,7 +63,7 @@ Every work page, and the home page after the contact section, ends with a call t
 
 A work page can show code instead of images: use code fences with a filename (` ```ts [nuxt.config.ts] `) and `::code-group` for tabs. Code blocks stay in the text column. See `docs/theming.md` for the font, colors and filename icons.
 
-`content/works/example.md` is a placeholder. Works: Zeel AI Studio, Forrrow Agency (`forrrow-agency.md`, written, with cover and 15 screenshots), Sygen (`sygen.md`, written, with cover and 11 screenshots), Nuxt email module. Forrrow Agency links to the workers.dev preview until the final domain is live, and is written in third person (an exception to the first-person rule above) and names both founders, Razmik Matinyan and Ruzan Darbinyan. Its stack includes "Web design", which Zeel AI Studio has too.
+Works: Zeel AI Studio, Forrrow Agency (`forrrow-agency.md`, written, with cover and 15 screenshots), Sygen (`sygen.md`, written, with cover and 11 screenshots), Nuxt email module (`nuxt-email-module.md`, written from the module's readme and source, with cover and og image, no screenshots, code blocks instead). Its images live in `public/images/work/nuxt-email/`. Forrrow Agency links to the workers.dev preview until the final domain is live, and is written in third person (an exception to the first-person rule above) and names both founders, Razmik Matinyan and Ruzan Darbinyan. Its stack includes "Web design", which Zeel AI Studio has too.
 
 The schema is provisional and will change once the owner provides real content.
 

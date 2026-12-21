@@ -149,5 +149,7 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-20 | below `sm`: header shows the logo pill at the left and a burger pill at the right; the burger opens a `UDropdownMenu` with the nav sections (active one highlighted) and "Book a free call" | owner request; replaces the hidden mobile header |
 | 2026-12-20 | Sygen work written from the owner's notes: first person, problem and decisions sections, no results, 11 screenshots, cover and og image; stack adds shadcn-vue and culori | owner request |
 | 2026-12-20 | notes file `forrrow-text.md` deleted | owner request; it should not be on github |
+| 2026-12-21 | Nuxt email module work written from its github readme and source: first person, problem and decisions sections, no results, no screenshots; the body shows code blocks instead, with cover and og image | owner request |
 | 2026-12-21 | code uses JetBrains Mono (`--font-mono`, weights 400 and 500); Inter stays the font for all other text (replaces `--font-mono` as Inter) | code in a proportional font loses its alignment |
 | 2026-12-21 | code blocks stay in the text column, use nuxt ui's default `material-theme-palenight` colors, and map filename icons to simple-icons and phosphor in `ui.prose.codeIcon` | owner choice; vscode-icons is not bundled |
+| 2026-12-21 | Nuxt email module work links: GitHub, Nuxt modules, npm, Demo | matches the projects section |
