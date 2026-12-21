@@ -153,3 +153,5 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-21 | code uses JetBrains Mono (`--font-mono`, weights 400 and 500); Inter stays the font for all other text (replaces `--font-mono` as Inter) | code in a proportional font loses its alignment |
 | 2026-12-21 | code blocks stay in the text column, use nuxt ui's default `material-theme-palenight` colors, and map filename icons to simple-icons and phosphor in `ui.prose.codeIcon` | owner choice; vscode-icons is not bundled |
 | 2026-12-21 | Nuxt email module work links: GitHub, Nuxt modules, npm, Demo | matches the projects section |
+| 2026-12-21 | global error page (`app/error.vue`) inside the default layout: a card styled like the cta (violet `GradientAscii`) with the status code, "Page not found" (404) or "Something went wrong" (other errors), one line and a "Back to home" button; it reveals on load | owner choice |
+| 2026-12-21 | error page sizes: status code `text-8xl` / `sm:text-[11rem]` with `leading-none`, title `text-3xl` / `sm:text-5xl`, 112px (`mt-28`) above the button | owner asked for a bigger code and title and more space before the button; 80px was not enough |

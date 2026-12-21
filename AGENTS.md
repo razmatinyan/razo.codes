@@ -44,6 +44,7 @@ Run `pnpm lint:fix` after writing code. Run `typecheck` and `generate` only afte
 app/
   app.config.ts            nuxt ui colors and phosphor icon overrides
   app.vue                  root: UApp > AppSmoothScroll > NuxtLayout > NuxtPage
+  error.vue                404 and error page inside the default layout
   assets/css/main.css      tailwind, nuxt ui, lenis css, theme tokens
   components/
     AppSmoothScroll.vue    lenis root instance synced to the gsap ticker

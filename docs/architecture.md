@@ -31,6 +31,12 @@ UApp
       NuxtPage             gsap page transition from usePageTransition()
 ```
 
+## error page
+
+`app/error.vue` replaces `app.vue` when an error is shown, so it repeats `UApp > AppSmoothScroll > NuxtLayout` itself and keeps the header and footer. Its content is a card styled like `AppCta`: a bordered wide container over the violet `GradientAscii`, with the status code, a title, one line and a "Back to home" `SpecularButton`. A 404 says "Page not found", and any other error says "Something went wrong". The text reveals as lines and the button as an item on load (`PageSection` runs the reveals). The button keeps `href="/"` for no-js, and on click it calls `clearError({ redirect: '/' })`. Nav links clear the error on their own, because nuxt clears it after any client navigation.
+
+On the static host, unknown urls get the generated `404.html` (see `deployment.md`), which boots the app and renders this page.
+
 ## directory conventions
 
 - `app/components/`: `App*` prefix for global singletons (`AppSmoothScroll`, future `AppHeader`, `AppFooter`). Feature components are grouped in folders (e.g. `components/project/ProjectCard.vue` auto-imports as `ProjectCard`).
