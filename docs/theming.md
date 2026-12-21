@@ -21,7 +21,15 @@ Every radius on the site comes from one variable, `--ui-radius` in `main.css`. A
 
 ## font
 
-Inter is the only font. It is declared as `--font-sans` in `app/assets/css/main.css`, and `@nuxt/fonts` detects it, downloads it and self-hosts it at build time. Weights loaded: 400, 500, 600, 700 (`fonts.defaults` in `nuxt.config.ts`).
+Inter is the font for all text. It is declared as `--font-sans` in `app/assets/css/main.css`, and `@nuxt/fonts` detects it, downloads it and self-hosts it at build time. Weights loaded: 400, 500, 600, 700 (`fonts.defaults` in `nuxt.config.ts`).
+
+The one exception is code: JetBrains Mono is `--font-mono`, used by code blocks and inline code in content (`font-mono`). It loads only weights 400 and 500 (`fonts.families` in `nuxt.config.ts`). Never use it for regular text.
+
+## code blocks
+
+Code fences in content render with nuxt ui's prose components: a filename header (` ```ts [nuxt.config.ts] `), a copy button, and `::code-group` tabs. Syntax colors use nuxt ui's default shiki theme, `material-theme-palenight`, on the muted surface. Code blocks stay in the text column.
+
+Filename header icons default to vscode-icons, which is not bundled. `ui.prose.codeIcon` in `app.config.ts` maps them to simple-icons and phosphor (`nuxt.config.ts`, `.env`, `terminal`, `ts`, `js`, `vue`, `json`). An unmapped extension would load from the iconify api, so add a mapping before using a new file type in a filename.
 
 ## icons
 
@@ -34,7 +42,7 @@ Phosphor:
 
 - Usage: `<UIcon name="i-ph-arrow-right" />` or a component `icon` prop.
 - Weights: regular `i-ph-x`, plus suffixes `-thin`, `-light`, `-bold`, `-fill`, `-duotone` (e.g. `i-ph-x-bold`).
-- Nuxt ui's internal icons (chevrons, close, loading, ...) are remapped to phosphor in `app.config.ts` under `ui.icons`.
+- Nuxt ui's internal icons (chevrons, close, loading, ...) are remapped to phosphor in `app.config.ts` under `ui.icons`, and code block filename icons under `ui.prose.codeIcon`.
 - Browse icons at https://icones.js.org/collection/ph.
 
 ## text case

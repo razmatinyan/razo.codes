@@ -51,5 +51,16 @@ export default defineAppConfig({
 			upload: 'i-ph-upload-simple',
 			warning: 'i-ph-warning',
 		},
+		prose: {
+			codeIcon: {
+				'nuxt.config.ts': 'i-simple-icons-nuxt',
+				'.env': 'i-simple-icons-dotenv',
+				'terminal': 'i-ph-terminal',
+				'ts': 'i-simple-icons-typescript',
+				'js': 'i-simple-icons-javascript',
+				'vue': 'i-simple-icons-vuedotjs',
+				'json': 'i-ph-brackets-curly',
+			},
+		},
 	},
 })

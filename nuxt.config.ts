@@ -91,6 +91,9 @@ export default defineNuxtConfig({
 			styles: ['normal'],
 			subsets: ['latin'],
 		},
+		families: [
+			{ name: 'JetBrains Mono', weights: [400, 500] },
+		],
 	},
 
 	icon: {

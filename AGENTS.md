@@ -14,7 +14,7 @@ Personal portfolio website of razmik matinyan, served at https://razo.codes. It 
 | ui | nuxt ui v4 (tailwind css v4) |
 | content | nuxt content v3 (native node sqlite connector) |
 | images | nuxt image |
-| fonts | nuxt fonts (registered by nuxt ui), inter only |
+| fonts | nuxt fonts (registered by nuxt ui), inter; jetbrains mono for code only |
 | icons | nuxt icon (registered by nuxt ui), phosphor (`i-ph-*`) for ui, simple-icons (`i-simple-icons-*`) for brand logos only |
 | seo | `@nuxtjs/seo` (sitemap, robots, schema.org, seo utils, link checker, ai ready) |
 | smooth scroll | lenis via the official `lenis/nuxt` module, with a custom scrollbar thumb |
@@ -115,7 +115,7 @@ These files are large. Search them with grep for the topic you need instead of r
 - Rely on nuxt auto-imports. Import explicitly only from external packages (`gsap`, `lenis`).
 - Prefer nuxt ui components and nuxt modules over custom implementations or third-party libraries. If nuxt has a module for something, use the module.
 - Use phosphor icons (`i-ph-`) for all ui icons. Use simple-icons (`i-simple-icons-`) only for brand and technology logos. Both are bundled locally through `@iconify-json/ph` and `@iconify-json/simple-icons`.
-- Use only the inter font.
+- Use only the inter font for text. JetBrains Mono (`font-mono`) is for code only.
 - The site is dark-only. Never add light-mode styles, color mode switches or `dark:` variants.
 - Use `NuxtImg` / `NuxtPicture` for images, never raw `<img>`. Raster images are served as webp (set globally in `nuxt.config.ts`). Svgs are never converted: pass `:provider="imageProvider(src)"` so they use the `none` provider.
 - Fetch content with `queryCollection` inside `useAsyncData`.
