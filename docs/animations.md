@@ -106,6 +106,15 @@ If the layout of the work page cover changes, update `workCoverLayout` in `cover
 
 A single page can override the transition with `definePageMeta({ pageTransition: { ... } })`.
 
+## work card hover
+
+`WorkCard` shows a slideshow of the work's screenshots on hover. `HomeWork` builds the list from the markdown body (`collectWorkImages`) inside the `useAsyncData` transform, so only the image paths reach the payload. A work with no `work-image` nodes (Nuxt email) has no slideshow.
+
+- Only for mouse pointers and when `prefers-reduced-motion` is not set.
+- Hover scales the cover to 0.96 and fades it out while the slide layer fades in (0.5s, `power2.out`). Slides sit inset 5% and uncropped, like the work page image cards, and cross-fade (0.5s) every 1.5s in a loop. Leaving reverses it and resets the slideshow.
+- Slide images are not rendered until the first hover. Then the first two render, and each shown slide renders the next one. The slideshow starts once the first image has loaded. Their urls are added to the prerender list with `prerenderWorkImages`, so the static build contains them.
+- A click kills the hover tweens and clears the cover's inline styles before `queueCoverFlight`, so the cover flight clones a clean image.
+
 ## header indicator
 
 `AppHeader.vue` animates one absolutely positioned indicator behind the nav items. Its target is the hovered item, falling back to the active section. Tweens run through `context().add()` of the header's `useGsap` context, use `overwrite: true` so fast hovers never stack, and become instant under `prefers-reduced-motion`. The indicator snaps into place on resize and once web fonts load.

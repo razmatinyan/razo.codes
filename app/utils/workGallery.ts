@@ -8,6 +8,30 @@ export interface WorkGalleryImage {
 
 export const workImageQuality = 90
 
+export interface WorkImageOptions {
+	sizes: string
+	quality: number
+}
+
+export function prerenderWorkImages(sources: string[], { quality, ...options }: WorkImageOptions) {
+	if (!import.meta.server || !import.meta.prerender) return
+
+	const $img = useImage()
+	const modifiers = { width: undefined, height: undefined, format: undefined, quality }
+
+	const urls = sources.flatMap((src) => {
+		if (imageProvider(src)) return []
+
+		const responsive = $img.getSizes(src, { ...options, modifiers })
+		const srcsetUrls = responsive.srcset.split(', ').map(entry => entry.split(' ')[0] ?? '')
+
+		return [responsive.src, ...srcsetUrls]
+			.filter((url): url is string => !!url?.includes('/_ipx/'))
+	})
+
+	prerenderRoutes([...new Set(urls)])
+}
+
 export const workGalleryKey: InjectionKey<(src: string) => void> = Symbol('work-gallery')
 
 function findWorkImages(nodes: MinimarkNode[]): WorkGalleryImage[] {

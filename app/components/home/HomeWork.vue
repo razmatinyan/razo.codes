@@ -1,9 +1,17 @@
 <script setup lang="ts">
-const { data: works } = await useAsyncData('works', () =>
-	queryCollection('works')
-		.order('order', 'ASC')
-		.select('title', 'description', 'path', 'category', 'cover')
-		.all(),
+const { data: works } = await useAsyncData(
+	'works',
+	() =>
+		queryCollection('works')
+			.order('order', 'ASC')
+			.select('title', 'description', 'path', 'category', 'cover', 'body')
+			.all(),
+	{
+		transform: works => works.map(({ body, ...work }) => ({
+			...work,
+			images: collectWorkImages(body).map(image => image.src),
+		})),
+	},
 )
 </script>
 
@@ -26,6 +34,7 @@ const { data: works } = await useAsyncData('works', () =>
 				:path="work.path"
 				:category="work.category"
 				:cover="work.cover"
+				:images="work.images"
 				:priority="index === 0"
 			/>
 		</div>
