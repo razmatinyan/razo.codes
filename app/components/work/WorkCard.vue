@@ -1,10 +1,11 @@
 <script setup lang="ts">
-const { path } = defineProps<{
+const { path, priority } = defineProps<{
 	title: string
 	description?: string
 	path: string
 	category?: string
 	cover?: string
+	priority?: boolean
 }>()
 
 const frame = useTemplateRef('frame')
@@ -34,7 +35,8 @@ function onCardClick(event: MouseEvent) {
 				height="331"
 				sizes="320:100vw sm:50vw lg:496px"
 				:quality="workImageQuality"
-				loading="lazy"
+				:loading="priority ? 'eager' : 'lazy'"
+				:fetchpriority="priority ? 'high' : undefined"
 				class="size-full object-cover"
 			/>
 			<span

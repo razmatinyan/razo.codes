@@ -93,6 +93,7 @@ export default defineNuxtConfig({
 			subsets: ['latin'],
 		},
 		families: [
+			{ name: 'Inter', preload: true },
 			{ name: 'JetBrains Mono', weights: [400, 500] },
 		],
 	},

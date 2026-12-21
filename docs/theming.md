@@ -21,7 +21,7 @@ Every radius on the site comes from one variable, `--ui-radius` in `main.css`. A
 
 ## font
 
-Inter is the font for all text. It is declared as `--font-sans` in `app/assets/css/main.css`, and `@nuxt/fonts` detects it, downloads it and self-hosts it at build time. Weights loaded: 400, 500, 600, 700 (`fonts.defaults` in `nuxt.config.ts`).
+Inter is the font for all text. It is declared as `--font-sans` in `app/assets/css/main.css`, and `@nuxt/fonts` detects it, downloads it and self-hosts it at build time. Weights loaded: 400, 500, 600, 700 (`fonts.defaults` in `nuxt.config.ts`). Inter is preloaded (`preload: true` in `fonts.families`); it is one variable file, so one preload link covers every weight.
 
 The one exception is code: JetBrains Mono is `--font-mono`, used by code blocks and inline code in content (`font-mono`). It loads only weights 400 and 500 (`fonts.families` in `nuxt.config.ts`). Never use it for regular text.
 

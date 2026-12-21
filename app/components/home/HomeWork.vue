@@ -19,13 +19,14 @@ const { data: works } = await useAsyncData('works', () =>
 			class="grid gap-x-4 gap-y-10 sm:grid-cols-2"
 		>
 			<WorkCard
-				v-for="work in works"
+				v-for="(work, index) in works"
 				:key="work.path"
 				:title="work.title"
 				:description="work.description"
 				:path="work.path"
 				:category="work.category"
 				:cover="work.cover"
+				:priority="index === 0"
 			/>
 		</div>
 	</PageSection>
