@@ -137,6 +137,7 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-20 | each work folder uses fixed names `cover.png` and `og.png`; Zeel's cover renamed from `zeel-cover.png`, og image set to `og.png` | one ignore rule for every work; schema and og tags link to them directly |
 | 2026-12-20 | clicking a home work card flies its cover to the work page cover with a gsap clone (not native view transitions); home fades out while it flies (1s, `power3.inOut`) and the work page header reveals during the flight | owner request; full control and same gsap loop |
 | 2026-12-20 | cover flight only from card to work page; every other navigation, including back, keeps the fade | the reverse flight needs scroll restoration and is fragile |
+| 2026-12-21 | the cover flight clone swaps to the work page cover's full-size source once it has decoded, instead of landing as the upscaled card image | the card image is about half the width of the work cover, so landing showed a visible sharpen |
 | 2026-12-20 | work page header reveals: title and description as lines, details row and stack as items; content comes in with the page fade | owner choice |
 | 2026-12-20 | the first paragraph of the work content also reveals as lines; the attribute is added to the markdown body in code, not written in content files | owner request; content files stay plain markdown |
 | 2026-12-20 | the cta also ends the home page, after the contact section; renamed `WorkCta` to `AppCta` (`app/components/AppCta.vue`) since both pages share it | owner request |

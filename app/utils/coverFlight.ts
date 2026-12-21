@@ -101,6 +101,16 @@ function createClone(source: HTMLImageElement, rect: FlightRect) {
 	return clone
 }
 
+async function sharpenClone(flight: CoverFlight, target: HTMLImageElement) {
+	await target.decode()
+	if (activeFlight !== flight || !target.currentSrc) return
+
+	flight.clone.removeAttribute('srcset')
+	flight.clone.removeAttribute('sizes')
+	flight.clone.src = target.currentSrc
+	await flight.clone.decode()
+}
+
 function removeFlight(flight: CoverFlight) {
 	flight.tween?.kill()
 	flight.clone.remove()
@@ -158,7 +168,7 @@ export function landCoverFlight(page: Element) {
 	gsap.set(target, { autoAlpha: 0 })
 	renderFlight(flight)
 
-	const targetLoaded = target.decode().catch(() => undefined)
+	const targetLoaded = sharpenClone(flight, target).catch(() => undefined)
 
 	return Promise.all([flight.tween, targetLoaded]).then(() => {
 		if (activeFlight !== flight) return
