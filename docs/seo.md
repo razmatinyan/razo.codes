@@ -62,7 +62,7 @@ The head links live in `app.head.link` in `nuxt.config.ts` and carry a `?v=2` qu
 | --- | --- | --- |
 | `Person` (site identity, `/#identity`) | every page, `useIdentitySchema` in `app.vue` | `profile`: name, role, seo description, photo, email, phone, location as `PostalAddress`, `https://` contacts as `sameAs`; `stack` item names as `knowsAbout` |
 | `WebSite` | every page | added by the module, published by the person |
-| `WebPage` + `ProfilePage` | home | `pages/index.vue`, main entity is the person |
+| `WebPage` + `ProfilePage` | home | `pages/index.vue`, `mainEntity` (required by Google for profile pages) and `about` point to the person |
 | `WebPage`, `BreadcrumbList`, `CreativeWork` | work pages | `useWorkSchema` in `pages/work/[slug].vue`: Home > Work > title; the work has name, description, category, year, stack as keywords, image, external links as `sameAs`, and the person as author |
 
 ## checking

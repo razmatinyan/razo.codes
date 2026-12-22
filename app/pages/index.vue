@@ -11,7 +11,10 @@ useSeoMeta({
 })
 
 useSchemaOrg([
-	defineWebPage({ '@type': ['WebPage', 'ProfilePage'] }),
+	defineWebPage({
+		'@type': ['WebPage', 'ProfilePage'],
+		'mainEntity': { '@id': new URL('/#identity', useSiteConfig().url).href },
+	}),
 ])
 </script>
 
