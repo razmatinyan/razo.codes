@@ -18,7 +18,7 @@ const { data: works } = await useAsyncData(
 <template>
 	<PageSection
 		id="work"
-		label="Work"
+		label="Selected Work"
 		wide
 		reveal
 	>
