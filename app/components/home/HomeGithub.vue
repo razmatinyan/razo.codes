@@ -24,8 +24,7 @@ const startDate = computed(() => {
 })
 
 const weeks = computed(() => (contributions.value?.weeks ?? [])
-	.filter(week => week.some(day => day.date >= startDate.value))
-	.map(week => week.map(day => ({ ...day, visible: day.date >= startDate.value }))))
+	.filter(week => week.some(day => day.date >= startDate.value)))
 
 const containerRef = useTemplateRef<HTMLElement>('container')
 const tooltipRef = useTemplateRef<HTMLElement>('tooltip')
@@ -85,21 +84,13 @@ function hideTooltip() {
 					:key="week[0]?.date"
 					class="flex flex-col gap-0.5 lg:gap-0.75"
 				>
-					<template
+					<span
 						v-for="day in week"
 						:key="day.date"
-					>
-						<span
-							v-if="day.visible"
-							class="size-1.5 shrink-0 rounded-[1px] min-[480px]:size-2 min-[480px]:rounded-[2px] lg:size-3.5 lg:rounded-[3px]"
-							:class="levelClasses[day.level]"
-							@mouseenter="showTooltip(day, $event)"
-						/>
-						<span
-							v-else
-							class="size-1.5 shrink-0 min-[480px]:size-2 lg:size-3.5"
-						/>
-					</template>
+						class="size-1.5 shrink-0 rounded-[1px] min-[480px]:size-2 min-[480px]:rounded-[2px] lg:size-3.5 lg:rounded-[3px]"
+						:class="levelClasses[day.level]"
+						@mouseenter="showTooltip(day, $event)"
+					/>
 				</div>
 			</div>
 

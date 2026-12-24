@@ -177,3 +177,4 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-24 | work and blog page covers use the `item` reveal; it is skipped when the cover arrives by the card cover flight | owner choice |
 | 2026-12-24 | `public/.assetsignore` skips blog png masters too, except `og.png` and `cover.png` | same rule as work images |
 | 2026-12-24 | home shows the four newest posts between GitHub and Contact using the shared `useBlogPosts` query and `BlogCard` grid with Selected Work’s reveal. The section hides when empty and links to `/blog` with “View all” when more than four posts exist | owner choice |
+| 2026-12-24 | the GitHub grid shows the entire week containing April 1, starting on Sunday, with real March contributions and the same yearly total | owner choice |

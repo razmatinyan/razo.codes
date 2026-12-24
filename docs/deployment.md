@@ -30,7 +30,7 @@ The build command is required: without it `.output/public` does not exist when w
 
 ## github contributions
 
-The github section (`HomeGithub.vue`) shows contributions from April 1 (of the current year, or the previous one before April) to today, from the full-year data the api returns. Squares have fixed sizes per breakpoint (6px, 8px from 480px, 14px from `lg`) so every square is identical and the grid always fits; the radius scales with them (3px on desktop). A custom dark tooltip shows the date and count on hover and is clamped inside the section. Below it, centered, is the total for the last year from the api (`contributions in the last year`), not just the visible range.
+The github section (`HomeGithub.vue`) shows contributions from the Sunday on or before the most recent April 1 through today. The first column includes the available March contributions for that week. Squares have fixed sizes per breakpoint (6px, 8px from 480px, 14px from `lg`) so every square is identical and the grid always fits; the radius scales with them (3px on desktop). A custom dark tooltip shows the date and count on hover and is clamped inside the section. Below it, centered, is the total for the last year from the api (`contributions in the last year`), not just the visible range.
 
 1. At build time, `useGithubContributions()` calls the github graphql api with `NUXT_GITHUB_TOKEN` (from `.env` locally, or a build variable in cloudflare git builds), and the result is prerendered into the page.
 2. In the browser, the same composable requests `/api/github-contributions`, which the worker answers using the `GITHUB_TOKEN` secret, cached at the edge for one hour. The fresh data replaces the prerendered data, so no rebuild is ever needed.
