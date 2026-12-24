@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const sectionIds = sectionNavigation.map(item => item.id)
+const sectionIds = headerNavigation.filter(item => !item.to).map(item => item.id)
 const activeSection = useActiveSection(sectionIds)
 const scrollToSection = useSectionScroll()
 const { gsap } = useGsap()
@@ -11,13 +11,20 @@ const logo = '/logo.svg'
 
 const bookingUrl = computed(() => profile.value?.booking || undefined)
 
+const activePage = computed(() =>
+	headerNavigation.find(item => item.to && isWithinPath(route.path, item.to))?.id ?? '',
+)
+const currentItem = computed(() => activePage.value || activeSection.value)
+
 const isMenuOpen = ref(false)
 
 const menuItems = computed(() => [
-	sectionNavigation.map(item => ({
+	headerNavigation.map(item => ({
 		label: item.label,
-		active: activeSection.value === item.id,
-		onSelect: () => scrollToSection(item.id),
+		active: currentItem.value === item.id,
+		...item.to
+			? { to: item.to }
+			: { onSelect: () => scrollToSection(item.id) },
 	})),
 	[{
 		label: 'Book a free call',
@@ -34,7 +41,11 @@ const itemsRef = useTemplateRef<HTMLElement>('items')
 const indicatorRef = useTemplateRef<HTMLElement>('indicator')
 const hoveredSection = ref('')
 
-const highlightedSection = computed(() => hoveredSection.value || activeSection.value)
+const highlightedSection = computed(() => hoveredSection.value || currentItem.value)
+
+function navItemClass(id: string) {
+	return highlightedSection.value === id ? 'text-highlighted' : 'text-muted'
+}
 
 let isIndicatorVisible = false
 
@@ -155,21 +166,38 @@ onBeforeUnmount(() => window.removeEventListener('resize', snapIndicator))
 					aria-hidden="true"
 					class="pointer-events-none invisible absolute inset-y-0 left-0 rounded-md bg-elevated opacity-0"
 				/>
-				<a
-					v-for="item in sectionNavigation"
+				<template
+					v-for="item in headerNavigation"
 					:key="item.id"
-					:href="`/#${item.id}`"
-					:data-nav-id="item.id"
-					:aria-current="activeSection === item.id ? 'location' : undefined"
-					class="relative rounded-md px-2 py-1.5 text-sm font-medium transition-colors sm:px-3 sm:text-base"
-					:class="highlightedSection === item.id ? 'text-highlighted' : 'text-muted'"
-					@mouseenter="hoveredSection = item.id"
-					@focus="hoveredSection = item.id"
-					@blur="hoveredSection = ''"
-					@click.prevent="scrollToSection(item.id)"
 				>
-					{{ item.label }}
-				</a>
+					<NuxtLink
+						v-if="item.to"
+						:to="item.to"
+						:data-nav-id="item.id"
+						:aria-current="activePage === item.id ? 'page' : undefined"
+						class="relative rounded-md px-2 py-1.5 text-sm font-medium transition-colors sm:px-3 sm:text-base"
+						:class="navItemClass(item.id)"
+						@mouseenter="hoveredSection = item.id"
+						@focus="hoveredSection = item.id"
+						@blur="hoveredSection = ''"
+					>
+						{{ item.label }}
+					</NuxtLink>
+					<a
+						v-else
+						:href="`/#${item.id}`"
+						:data-nav-id="item.id"
+						:aria-current="currentItem === item.id ? 'location' : undefined"
+						class="relative rounded-md px-2 py-1.5 text-sm font-medium transition-colors sm:px-3 sm:text-base"
+						:class="navItemClass(item.id)"
+						@mouseenter="hoveredSection = item.id"
+						@focus="hoveredSection = item.id"
+						@blur="hoveredSection = ''"
+						@click.prevent="scrollToSection(item.id)"
+					>
+						{{ item.label }}
+					</a>
+				</template>
 			</div>
 			<UButton
 				label="Book a free call"
