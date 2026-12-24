@@ -1,5 +1,6 @@
 <script setup lang="ts">
-const { path, priority } = defineProps<{
+const { path, priority, heading = 'h2' } = defineProps<{
+	heading?: 'h2' | 'h3'
 	title: string
 	path: string
 	cover?: string
@@ -45,8 +46,11 @@ function onCardClick(event: MouseEvent) {
 				{{ title }}
 			</span>
 		</div>
-		<h2 class="mt-3 text-base font-medium text-highlighted">
+		<component
+			:is="heading"
+			class="mt-3 text-base font-medium text-highlighted"
+		>
 			{{ title }}
-		</h2>
+		</component>
 	</NuxtLink>
 </template>

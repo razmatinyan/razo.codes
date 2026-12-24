@@ -76,6 +76,7 @@ Blog posts read like work pages, but their images are shown bare: no card, no in
 - type: `page`
 - source: `content/blog/*.md` with prefix `/blog`
 - routes: `/blog` lists every post newest first (`app/pages/blog/index.vue`), `/blog/<file-name>` renders a post (`app/pages/blog/[slug].vue`)
+- home: `HomeBlog` shows the four newest posts from the same `useBlogPosts` query and links to `/blog` when there are more
 
 | field | type | required | description |
 | --- | --- | --- | --- |

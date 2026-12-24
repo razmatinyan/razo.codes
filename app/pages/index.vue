@@ -28,6 +28,7 @@ useSchemaOrg([
 		<HomeProjects />
 		<HomeStack />
 		<HomeGithub />
+		<HomeBlog />
 		<HomeContact />
 		<AppCta />
 	</main>

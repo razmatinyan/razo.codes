@@ -1,11 +1,5 @@
 <script setup lang="ts">
-const { data: posts } = await useAsyncData('blog', () => {
-	const query = queryCollection('blog')
-		.order('date', 'DESC')
-		.select('title', 'path', 'cover')
-
-	return import.meta.dev ? query.all() : query.where('draft', '=', false).all()
-})
+const { data: posts } = await useBlogPosts()
 
 useSeoMeta({
 	title: 'Blog',
