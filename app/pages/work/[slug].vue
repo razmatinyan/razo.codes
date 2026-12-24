@@ -53,6 +53,7 @@ provide(workGalleryKey, openGallery)
 				:quality="workImageQuality"
 				preload
 				data-cover-flight
+				data-reveal="item"
 				class="aspect-3/2 w-full rounded-xl object-cover"
 			/>
 		</PageSection>

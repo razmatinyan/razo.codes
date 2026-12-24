@@ -117,6 +117,10 @@ function removeFlight(flight: CoverFlight) {
 	if (activeFlight === flight) activeFlight = undefined
 }
 
+export function isCoverFlightActive() {
+	return activeFlight !== undefined
+}
+
 export function isPlainClick(event: MouseEvent) {
 	return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
 }

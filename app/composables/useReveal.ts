@@ -96,8 +96,20 @@ function createSequenceReveal(element: HTMLElement) {
 	return element.dataset.reveal === 'item' ? createItemReveal(element) : createLineReveal(element)
 }
 
+function isFlyingCover(element: HTMLElement) {
+	return element.hasAttribute('data-cover-flight') && isCoverFlightActive()
+}
+
+function withoutFlyingCover(elements: HTMLElement[]) {
+	return elements.filter((element) => {
+		if (!isFlyingCover(element)) return true
+		markReady(element)
+		return false
+	})
+}
+
 function revealSequence(root: HTMLElement) {
-	const elements = gsap.utils.toArray<HTMLElement>(root.querySelectorAll(sequenceSelector))
+	const elements = withoutFlyingCover(gsap.utils.toArray<HTMLElement>(root.querySelectorAll(sequenceSelector)))
 	if (!elements.length) return
 
 	const reveals = new Map(elements.map(element => [element, createSequenceReveal(element)]))
