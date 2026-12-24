@@ -1,3 +1,6 @@
 images/work/*/*.png
 !images/work/*/og.png
 !images/work/*/cover.png
+images/blog/*/*.png
+!images/blog/*/og.png
+!images/blog/*/cover.png

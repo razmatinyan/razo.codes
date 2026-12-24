@@ -34,13 +34,15 @@ export function prerenderWorkImages(sources: string[], { quality, ...options }: 
 
 export const workGalleryKey: InjectionKey<(src: string) => void> = Symbol('work-gallery')
 
+const galleryImageTags = new Set(['work-image', 'blog-image'])
+
 function findWorkImages(nodes: MinimarkNode[]): WorkGalleryImage[] {
 	return nodes.flatMap((node) => {
 		if (typeof node === 'string') return []
 
 		const [tag, props, ...children] = node
 
-		if (tag === 'work-image' && typeof props.src === 'string') {
+		if (galleryImageTags.has(tag) && typeof props.src === 'string') {
 			return [{ src: props.src, alt: String(props.alt ?? '') }]
 		}
 

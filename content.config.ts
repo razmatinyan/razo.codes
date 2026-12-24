@@ -25,6 +25,23 @@ export default defineContentConfig({
 				sitemap: defineSitemapSchema({ z, name: 'works' }),
 			}),
 		}),
+		blog: defineCollection({
+			type: 'page',
+			source: {
+				include: 'blog/*.md',
+				prefix: '/blog',
+			},
+			schema: z.object({
+				date: z.date(),
+				draft: z.boolean().default(false),
+				cover: z.string().optional(),
+				coverLink: z.string().optional(),
+				ogImage: z.string().optional(),
+				tags: z.array(z.string()).default([]),
+				links: z.array(link).default([]),
+				sitemap: defineSitemapSchema({ z, name: 'blog', filter: post => !post.draft }),
+			}),
+		}),
 		profile: defineCollection({
 			type: 'data',
 			source: 'profile.yml',
