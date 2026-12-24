@@ -15,7 +15,7 @@ export function useWorkSchema(work: WorksCollectionItem) {
 		defineBreadcrumb({
 			itemListElement: [
 				{ name: 'Home', item: '/' },
-				{ name: 'Work', item: '/#work' },
+				{ name: 'Work', item: '/work' },
 				{ name: work.title },
 			],
 		}),
