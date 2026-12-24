@@ -65,12 +65,12 @@ Every `PageSection` calls `useReveal` on its root, and `AppHeader` calls it on t
 | attribute | effect |
 | --- | --- |
 | `data-reveal="lines"` | splits the element into lines with `SplitText` (no masks). Each line rises 60% of its height, fades in and un-blurs (`blur(8px)`), 0.9s, `power3.out`, 0.06s between lines, so lines overlap |
-| `data-reveal="item"` | the element itself rises 32px, fades in and un-blurs (`blur(12px)`), 1s, as one step of the line cascade; used for the header pill and the intro photo |
+| `data-reveal="item"` | the element itself rises 32px, fades in and un-blurs (`blur(12px)`), 1s, as one step of the line cascade; used for the header pill, the intro photo and the work and blog page covers |
 | `data-reveal="stagger"` | direct children rise 32px from transparent and `blur(12px)`, 1s, 0.1s apart; used for the work cards |
 
 `lines` and `item` elements that enter together are batched with `ScrollTrigger.batch` and cascade across the whole batch in dom order, one 0.06s step per line or item. After a `lines` reveal completes, the split is reverted, so the original markup and line breaks come back.
 
-Only the header, the intro (photo and text) and the work section (label and cards) are revealed. Section labels are static by default; pass `reveal` to `PageSection` to reveal its label (only the work section does).
+On the home page, only the header, the intro (photo and text) and the work section (label and cards) are revealed. Work and blog pages reveal their cover, title, description, meta and first body paragraph, and the index pages their title and cards. The cover sits in its own `PageSection`, so its reveal starts together with the title rather than before it. When the cover arrives by the card cover flight (`isCoverFlightActive()` in `app/utils/coverFlight.ts`), `useReveal` skips its reveal and only marks it ready, so the flight alone brings it in. Section labels are static by default; pass `reveal` to `PageSection` to reveal its label (only the work section does).
 
 Details:
 

@@ -10,7 +10,9 @@ Works are pieces of work shown in the selected work section, each with its own p
 
 - type: `page` (each file becomes a route)
 - source: `content/works/*.md` with prefix `/work`
-- route: `/work/<file-name>`, rendered by `app/pages/work/[slug].vue`
+- routes: `/work` lists every work by `order` (`app/pages/work/index.vue`), `/work/<file-name>` renders a work (`app/pages/work/[slug].vue`)
+
+`/work` and the home Selected work section share the `useWorks` query (same `works` key), so both show the same `WorkCard` grid: cover with the hover slideshow, title, category and description. The page has a "Work" title above the grid and ends with `AppCta`. The home section lists every work too.
 
 | field | type | required | description |
 | --- | --- | --- | --- |
@@ -66,6 +68,50 @@ A work page can show code instead of images: use code fences with a filename (` 
 Works: Zeel AI Studio, Forrrow Agency (`forrrow-agency.md`, written, with cover and 15 screenshots), Sygen (`sygen.md`, written, with cover and 11 screenshots), Nuxt email module (`nuxt-email-module.md`, written from the module's readme and source, with cover and og image, no screenshots, code blocks instead). Its images live in `public/images/work/nuxt-email/`. Forrrow Agency links to the workers.dev preview until the final domain is live, and is written in third person (an exception to the first-person rule above) and names both founders, Razmik Matinyan and Ruzan Darbinyan. Its stack includes "Web design", which Zeel AI Studio has too.
 
 The schema is provisional and will change once the owner provides real content.
+
+### blog
+
+Blog posts read like work pages, but their images are shown bare: no card, no inset, just the rounded image at its natural ratio.
+
+- type: `page`
+- source: `content/blog/*.md` with prefix `/blog`
+- routes: `/blog` lists every post newest first (`app/pages/blog/index.vue`), `/blog/<file-name>` renders a post (`app/pages/blog/[slug].vue`)
+
+| field | type | required | description |
+| --- | --- | --- | --- |
+| `title` | string | yes | post title (sentence case) |
+| `description` | string | yes | short summary, used for seo and under the title |
+| `date` | date | yes | publish date (`2026-12-24`), sorts the index and shows as "December 24, 2026" |
+| `draft` | boolean | no | `true` shows the post only in dev; production builds leave it out of the index, sitemap and prerender, and its url is a 404 |
+| `cover` | string | no | designed 3:2 image, same rules as a work cover; shown on the index card and above the post title |
+| `coverLink` | string | no | makes the post cover a link to this url (external urls open in a new tab); no hover change, only the pointer cursor |
+| `ogImage` | string | no | 1200x630 social image; falls back to `/og.jpg` |
+| `tags` | string[] | no | shown as badges under the meta |
+| `links` | `{ label, to }[]` | no | external links, shown as a "Links" column in the meta as underlined text links without an arrow |
+| `sitemap` | object | no | sitemap overrides, same as works; drafts are filtered out automatically |
+
+The post meta shows the date and a reading time computed from the body (200 words per minute, at least 1 min, `app/utils/blogPost.ts`). Images live in `public/images/blog/<slug>/` with the same naming, format and `.assetsignore` rules as work images. Group them with `blog-images`, which breaks out to the wide container (63rem) as a two-column grid, top aligned. Each `blog-image` is half width by default or spans both columns with `wide`. `alt` is required. Clicking one opens the same `WorkGallery` slider as work pages.
+
+```md
+::blog-images
+:blog-image{src="/images/blog/my-post/01-overview.png" alt="Overview of the dashboard" wide}
+::
+
+::blog-images
+:blog-image{src="/images/blog/my-post/02-before.png" alt="The form before the change"}
+:blog-image{src="/images/blog/my-post/03-after.png" alt="The form after the change"}
+::
+```
+
+The index is a two-column grid of 3:2 cover cards (`BlogCard`) with the title under the cover. Clicking a card flies its cover into the post cover, like work cards. A post page ends with `AppCta`, and so does the index.
+
+A post can show code instead of images, the same way as a work page: code fences with a filename (` ```bash [terminal] `), kept in the text column.
+
+`public/.assetsignore` skips every `images/blog/*/*.png` except `og.png` and `cover.png`, the same as work images. Name the social image `og.png` and the cover `cover.png`.
+
+Animated gifs work in `blog-image` too; they are served as is, not converted to webp, so keep them small.
+
+Posts: Nuxt AI starter (`nuxt-ai-starter.md`, published 2026-12-24, code blocks plus one wide `demo.gif` of the setup wizard, copied from the repo's `ai/demo/demo.gif` (1280x760, about 490 KB), with `og.png` from the repo's 1280x640 social preview, and a 2400x1600 `cover.png` from the owner).
 
 ### home page data
 

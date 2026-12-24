@@ -48,7 +48,7 @@ app/
   assets/css/main.css      tailwind, nuxt ui, lenis css, theme tokens
   components/
     AppSmoothScroll.vue    lenis root instance synced to the gsap ticker
-    AppHeader.vue          logo pill linking home, then the sticky pill nav scrolling to home sections
+    AppHeader.vue          logo pill linking home, then the sticky pill nav (home sections plus work and blog page links)
     AppScrollbar.vue       custom scrollbar thumb synced with lenis
     LoadingSpinner.vue     svg spinner used in buttons
     contact/ContactForm.vue  contact form posting to /api/contact
@@ -58,8 +58,11 @@ app/
     home/                  one component per home page section
     work/WorkCard.vue      selected work card
     work/WorkGallery.vue   full-window image slider (modal + carousel + thumbnails)
+    blog/BlogCard.vue      blog index cover card
     content/WorkImages.vue `::work-images` wide image grid for work pages
     content/WorkImage.vue  `:work-image` inset image card, opens the gallery
+    content/BlogImages.vue `::blog-images` wide image grid for blog posts
+    content/BlogImage.vue  `:blog-image` bare rounded image, opens the gallery
     GradientAscii.vue      webgl ascii gradient background (vue bits)
     SpecularButton.vue     webgl glass button with a lit edge (vue bits)
   composables/
@@ -68,14 +71,20 @@ app/
     useGithubContributions.ts  build-time github data, refreshed from the worker
     usePageTransition.ts   gsap-driven page transition hooks
     useIdentitySchema.ts   person json-ld from the profile
+    useWorks.ts            works query shared by the home section and /work
     useWorkSchema.ts       work page json-ld and breadcrumbs
+    useBlogPostSchema.ts   blog post json-ld and breadcrumbs
   layouts/default.vue
   pages/
     index.vue
+    work/index.vue
     work/[slug].vue
+    blog/index.vue
+    blog/[slug].vue
   plugins/gsap.client.ts   registers scrolltrigger, provides $gsap
 app/utils/workGallery.ts   collects work page images for the gallery
 app/utils/workBody.ts      marks the first content paragraph of a work page for reveal
+app/utils/blogPost.ts      reading time, post date format and draft check
 app/utils/coverFlight.ts   flies the work card cover to the work page cover during the page transition
 shared/utils/github.ts     github graphql fetch, shared by app and worker
 shared/utils/contact.ts    contact message validation, shared by app and worker
@@ -118,7 +127,7 @@ These files are large. Search them with grep for the topic you need instead of r
 - Use phosphor icons (`i-ph-`) for all ui icons. Use simple-icons (`i-simple-icons-`) only for brand and technology logos. Both are bundled locally through `@iconify-json/ph` and `@iconify-json/simple-icons`.
 - Use only the inter font for text. JetBrains Mono (`font-mono`) is for code only.
 - The site is dark-only. Never add light-mode styles, color mode switches or `dark:` variants.
-- Use `NuxtImg` / `NuxtPicture` for images, never raw `<img>`. Raster images are served as webp (set globally in `nuxt.config.ts`). Svgs are never converted: pass `:provider="imageProvider(src)"` so they use the `none` provider.
+- Use `NuxtImg` / `NuxtPicture` for images, never raw `<img>`. Raster images are served as webp (set globally in `nuxt.config.ts`). Svgs and gifs are never converted: pass `:provider="imageProvider(src)"` so they use the `none` provider.
 - Fetch content with `queryCollection` inside `useAsyncData`.
 - Animations must use `useGsap(setup, scope)` so they are scoped and reverted on unmount.
 - No comments in code. No all-caps rendered text; use sentence case.
