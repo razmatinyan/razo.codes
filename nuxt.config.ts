@@ -20,7 +20,7 @@ export default defineNuxtConfig({
 			registry: {
 				googleTagManager: {
 					id: 'GTM-TCK7S8JW',
-					trigger: 'onNuxtReady',
+					trigger: { interaction: ['scroll', 'pointerdown', 'pointermove', 'keydown', 'touchstart'] },
 				},
 			},
 		},

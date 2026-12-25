@@ -18,7 +18,8 @@ function onClick() {
 				aria-hidden="true"
 				class="absolute inset-0 -z-10"
 			>
-				<GradientAscii
+				<LazyGradientAscii
+					:hydrate-on-visible="{ rootMargin: '300px' }"
 					:colors="glowColors"
 					shape="horizon"
 				/>
@@ -28,7 +29,8 @@ function onClick() {
 					<span class="block">Your next product</span>
 					<span class="block">starts with me</span>
 				</h2>
-				<SpecularButton
+				<LazySpecularButton
+					:hydrate-on-visible="{ rootMargin: '300px' }"
 					size="lg"
 					:radius="4"
 					:to="bookingUrl"
@@ -36,7 +38,7 @@ function onClick() {
 					@click="onClick"
 				>
 					Book a free call
-				</SpecularButton>
+				</LazySpecularButton>
 			</div>
 		</section>
 	</div>

@@ -131,4 +131,4 @@ The native scrollbar is hidden on fine pointers and replaced by `AppScrollbar.vu
 
 ## webgl components
 
-`GradientAscii` and `SpecularButton` come from vue bits and run their own `requestAnimationFrame` loops with raw webgl2, outside gsap and lenis. Both pause when off screen (intersection observer) or when the tab is hidden, honour `prefers-reduced-motion`, and release their webgl resources on unmount. Their styles are unlayered css, so position them through a wrapper element instead of tailwind classes on the component.
+`GradientAscii` and `SpecularButton` come from vue bits and run their own `requestAnimationFrame` loops with raw webgl2, outside gsap and lenis. `AppCta` renders them as `LazyGradientAscii` and `LazySpecularButton` with `hydrate-on-visible`, so the webgl setup waits until the call to action nears the viewport. Both pause when off screen (intersection observer) or when the tab is hidden, honour `prefers-reduced-motion`, and release their webgl resources on unmount. Their styles are unlayered css, so position them through a wrapper element instead of tailwind classes on the component.

@@ -19,7 +19,7 @@ Nuxt content v3 stores parsed content in sqlite at build time, using node's buil
 | `@nuxt/content` | markdown and data content | collections in `content.config.ts` |
 | `lenis/nuxt` | smooth scroll | official module; provides `VueLenis` and `useLenis` |
 | `@nuxtjs/turnstile` | spam protection for the contact form | installs `@nuxt/scripts`; the widget loads only when the form is visible; dev uses cloudflare's always-pass test key |
-| `@nuxt/scripts` | Google Tag Manager and Turnstile | production builds load `GTM-TCK7S8JW` when Nuxt is ready. Google Analytics 4 is configured in Tag Manager. |
+| `@nuxt/scripts` | Google Tag Manager and Turnstile | production builds load `GTM-TCK7S8JW` on the first user interaction (scroll, pointer, key or touch), which keeps it out of the initial load. Visitors who never interact are not tracked. Google Analytics 4 is configured in Tag Manager. |
 
 `@nuxtjs/color-mode` is disabled (`ui.colorMode: false`) because the site is dark-only. See `theming.md`.
 

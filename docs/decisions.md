@@ -178,3 +178,5 @@ A log of decisions agreed with the owner. Append new entries at the bottom.
 | 2026-12-24 | `public/.assetsignore` skips blog png masters too, except `og.png` and `cover.png` | same rule as work images |
 | 2026-12-24 | home shows the four newest posts between GitHub and Contact using the shared `useBlogPosts` query and `BlogCard` grid with Selected Work’s reveal. The section hides when empty and links to `/blog` with “View all” when more than four posts exist | owner choice |
 | 2026-12-24 | the GitHub grid shows the entire week containing April 1, starting on Sunday, with real March contributions and the same yearly total | owner choice |
+| 2026-12-25 | the `AppCta` webgl components (`GradientAscii`, `SpecularButton`) use lazy hydration (`hydrate-on-visible`, 300px margin) | their webgl setup ran at hydration although they sit at the page bottom; it hurt total blocking time |
+| 2026-12-25 | Google Tag Manager loads on first user interaction instead of `onNuxtReady` | reduces total blocking time; trade-off: visitors who never interact are not tracked |
